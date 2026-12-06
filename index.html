@@ -200,18 +200,19 @@ const talks=[
  ["2021","Comments on Strandberg, “Protagoras and the Problem of False Opinions”","American Philosophical Association, Eastern Division",0,0,"https://youtu.be/IkcvpX_28p8"]
 ];
 const courses=[
- ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026"],
- ["Plato and Aristotle","Spring 2023, 2024, 2025, 2026"],
- ["Latin American Philosophy","Fall 2024"],
- ["The Stoics and Politics","Fall 2023"],
- ["Philosophy and Comedy","Spring 2023"],
- ["Thinking Performance","Fall 2022"],
- ["Introduction to Philosophy","Fall 2022, 2023, 2024"],
- ["Philosophy as a Way of Life","Upper-division seminar · Fall 2021"]
+ ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026","https://sites.google.com/binghamton.edu/platonicandsocraticmimesis/home"],
+ ["Plato and Aristotle: Republic and Ethics","Introductory undergraduate · Spring 2026","https://sites.google.com/view/platoandaristotle2026/home"],
+ ["Plato and Aristotle: Survey","Introductory undergraduate · Spring 2023, 2024, 2025","https://sites.google.com/view/plato-and-aristotle/home"],
+ ["Latin American Philosophy","Advanced undergraduate and graduate · Fall 2024","https://sites.google.com/view/latinamericanphilosophy/home"],
+ ["The Stoics and Politics","Advanced PPL course · Fall 2023","https://docs.google.com/document/d/1znpeZv6DJC5vwF0HszgpWxoc_ESgP4Zol-BhTtfZIss/edit?usp=sharing"],
+ ["Philosophy and Comedy","Advanced PPL course · Spring 2023","https://docs.google.com/document/d/1wpoDbvW3C4oEkOAOYTLhDFkpX4Pt5Z1ijV2Z4AJvx64/edit?usp=sharing"],
+ ["Thinking Performance","Advanced seminar · Fall 2022","https://docs.google.com/document/d/1e34a93W_1uti1o3drwWvHDb7-psGdsUh_GU03AWlTzI/edit?usp=sharing"],
+ ["Introduction to Philosophy","Introductory undergraduate · Fall 2022, 2023, 2024","https://sites.google.com/view/introphilbu2024/home"],
+ ["Philosophy as a Way of Life","Advanced undergraduate · Fall 2021","https://docs.google.com/document/d/1viHKEfRVh3OBPcN9fTh4MZyvkrdDvyQib_12Z8sbG7Y/edit?usp=sharing"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
-document.getElementById("courses").innerHTML=courses.map(c=>`<li><span class="t">${esc(c[0])}</span><br><span class="v">${esc(c[1])}</span></li>`).join("");
+document.getElementById("courses").innerHTML=courses.map(c=>`<li>${c[2]?`<a class="t" href="${esc(c[2])}">${esc(c[0])}</a>`:`<span class="t">${esc(c[0])}</span>`}<br><span class="v">${esc(c[1])}</span></li>`).join("");
 document.getElementById("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}${t[5]?` · <a href="${esc(t[5])}">Recording</a>`:''}</span></span></li>`).join("");
 }</script>
 </body>
