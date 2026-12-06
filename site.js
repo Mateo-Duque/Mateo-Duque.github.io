@@ -39,15 +39,15 @@ const talks=[
  ["2021","Comments on Strandberg, “Protagoras and the Problem of False Opinions”","American Philosophical Association, Eastern Division",0,0,"https://youtu.be/IkcvpX_28p8"]
 ];
 const courses=[
- ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026","https://sites.google.com/binghamton.edu/platonicandsocraticmimesis/home"],
- ["Plato and Aristotle: Republic and Ethics","Introductory undergraduate · Spring 2026","https://sites.google.com/view/platoandaristotle2026/home"],
- ["Plato and Aristotle: Survey","Introductory undergraduate · Spring 2023, 2024, 2025","https://sites.google.com/view/plato-and-aristotle/home"],
- ["Latin American Philosophy","Advanced undergraduate and graduate · Fall 2024","https://sites.google.com/view/latinamericanphilosophy/home"],
- ["The Stoics and Politics","Advanced PPL course · Fall 2023","https://docs.google.com/document/d/1znpeZv6DJC5vwF0HszgpWxoc_ESgP4Zol-BhTtfZIss/edit?usp=sharing"],
- ["Philosophy and Comedy","Advanced PPL course · Spring 2023","https://docs.google.com/document/d/1wpoDbvW3C4oEkOAOYTLhDFkpX4Pt5Z1ijV2Z4AJvx64/edit?usp=sharing"],
- ["Thinking Performance","Advanced seminar · Fall 2022","https://docs.google.com/document/d/1e34a93W_1uti1o3drwWvHDb7-psGdsUh_GU03AWlTzI/edit?usp=sharing"],
- ["Introduction to Philosophy","Introductory undergraduate · Fall 2022, 2023, 2024","https://sites.google.com/view/introphilbu2024/home"],
- ["Philosophy as a Way of Life","Advanced undergraduate · Fall 2021","https://docs.google.com/document/d/1viHKEfRVh3OBPcN9fTh4MZyvkrdDvyQib_12Z8sbG7Y/edit?usp=sharing"]
+ ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026","https://sites.google.com/binghamton.edu/platonicandsocraticmimesis/home","https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Maschere_teatrali_2.jpg/500px-Maschere_teatrali_2.jpg"],
+ ["Plato and Aristotle: Republic and Ethics","Introductory undergraduate · Spring 2026","https://sites.google.com/view/platoandaristotle2026/home","https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Sanzio_01_Plato_Aristotle.jpg/500px-Sanzio_01_Plato_Aristotle.jpg"],
+ ["Plato and Aristotle: Survey","Introductory undergraduate · Spring 2023, 2024, 2025","https://sites.google.com/view/plato-and-aristotle/home","https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Sanzio_01_Plato_Aristotle.jpg/500px-Sanzio_01_Plato_Aristotle.jpg"],
+ ["Latin American Philosophy","Advanced undergraduate and graduate · Fall 2024","https://sites.google.com/view/latinamericanphilosophy/home","https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Orozco_Mural_Omniciencia_1925_Azulejos.jpg/500px-Orozco_Mural_Omniciencia_1925_Azulejos.jpg"],
+ ["The Stoics and Politics","Advanced PPL course · Fall 2023","https://docs.google.com/document/d/1znpeZv6DJC5vwF0HszgpWxoc_ESgP4Zol-BhTtfZIss/edit?usp=sharing","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg/500px-Cole_Thomas_The_Consummation_The_Course_of_the_Empire_1836.jpg"],
+ ["Philosophy and Comedy","Advanced PPL course · Spring 2023","https://docs.google.com/document/d/1wpoDbvW3C4oEkOAOYTLhDFkpX4Pt5Z1ijV2Z4AJvx64/edit?usp=sharing","https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Anonymous_-_Diogenes_brings_a_plucked_chicken_to_Plato.jpg/500px-Anonymous_-_Diogenes_brings_a_plucked_chicken_to_Plato.jpg"],
+ ["Thinking Performance","Advanced seminar · Fall 2022","https://docs.google.com/document/d/1e34a93W_1uti1o3drwWvHDb7-psGdsUh_GU03AWlTzI/edit?usp=sharing","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/David_Scott_%281806-1849%29_-_Queen_Elizabeth_%281533%E2%80%931603%29%2C_Viewing_the_Performance_of_%27The_Merry_Wives_of_Windsor%27_at_the_Globe_Theatre_-_S.511-1985_-_Victoria_and_Albert_Museum.jpg/500px-thumbnail.jpg"],
+ ["Introduction to Philosophy","Introductory undergraduate · Fall 2022, 2023, 2024","https://sites.google.com/view/introphilbu2024/home","https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/WEB_DuBois_1918.jpg/500px-WEB_DuBois_1918.jpg"],
+ ["Philosophy as a Way of Life","Advanced undergraduate · Fall 2021","https://docs.google.com/document/d/1viHKEfRVh3OBPcN9fTh4MZyvkrdDvyQib_12Z8sbG7Y/edit?usp=sharing","https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Atenea_Lemnia_Bolonia_01.jpg/500px-Atenea_Lemnia_Bolonia_01.jpg"]
 ];
 // Abstracts, keyed by PhilPapers record id. Add more here; papers without one show no toggle.
 const abstracts={
@@ -65,6 +65,6 @@ const themeImgs=[["https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hea
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 if($("themes"))$("themes").innerHTML=themes.map((x,n)=>`<div class="theme">${themeImgs[n]?`<div class="thumb" role="img" aria-label="${esc(themeImgs[n][3])}" title="${esc(themeImgs[n][3])}" style="background-image:url('${themeImgs[n][0]}');background-size:${themeImgs[n][1]};background-position:${themeImgs[n][2]}"></div>`:""}<div class="tb"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span>${absOf(p[2])?`<details class="abs"><summary>Abstract</summary><p>${esc(absOf(p[2]))}</p></details>`:""}</li>`).join("")}</ul></div></div>`).join("");
-if($("courses"))$("courses").innerHTML=courses.map(c=>`<li>${c[2]?`<a class="t" href="${esc(c[2])}">${esc(c[0])}</a>`:`<span class="t">${esc(c[0])}</span>`}<br><span class="v">${esc(c[1])}</span></li>`).join("");
+if($("courses"))$("courses").innerHTML=courses.map(c=>`<li class="${c[3]?"ci":""}">${c[3]?`<div class="cthumb" style="background-image:url('${c[3]}')"></div>`:""}<div>${c[2]?`<a class="t" href="${esc(c[2])}">${esc(c[0])}</a>`:`<span class="t">${esc(c[0])}</span>`}<br><span class="v">${esc(c[1])}</span></div></li>`).join("");
 if($("talklist"))$("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}${t[5]?` · <a href="${esc(t[5])}">Recording</a>`:''}</span></span></li>`).join("");
 }

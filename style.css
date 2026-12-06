@@ -103,3 +103,5 @@ nav a[aria-current="page"]{color:var(--link);text-decoration:underline;text-deco
 .thumb{width:96px;height:96px;border-radius:8px;background-color:#2a2b2e;background-repeat:no-repeat;box-shadow:0 10px 20px -12px #000;margin-top:2px}
 .credits{font-size:13px;color:var(--soft);margin-top:40px}
 @media(max-width:560px){.theme{grid-template-columns:64px minmax(0,1fr);gap:14px}.thumb{width:64px;height:64px}}
+.pubs li.ci{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.cthumb{width:64px;height:64px;border-radius:6px;background:#2a2b2e center/cover no-repeat}
