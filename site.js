@@ -49,9 +49,15 @@ const courses=[
  ["Introduction to Philosophy","Introductory undergraduate · Fall 2022, 2023, 2024","https://sites.google.com/view/introphilbu2024/home"],
  ["Philosophy as a Way of Life","Advanced undergraduate · Fall 2021","https://docs.google.com/document/d/1viHKEfRVh3OBPcN9fTh4MZyvkrdDvyQib_12Z8sbG7Y/edit?usp=sharing"]
 ];
+// Abstracts, keyed by PhilPapers record id. Add more here; papers without one show no toggle.
+const abstracts={
+ "DUQRWW":"At the heart of the Phaedrus lies a performative contradiction. On the one hand, Socrates lambasts writing, and on the other hand, he depends on writing for re-reading, in both a literal and figurative sense. Socrates has Phaedrus re-read the beginning of Lysias’ speech twice (262d, 263e), and in so doing demonstrates the power of re-reading all kinds of speeches.",
+ "DUQASM":"There is another Socratic method, Socratic mimēsis, and an instance of this is when Plato has Socrates play ‘the annoying questioner’ in the Hippias Major. Other interpreters have suggested that the reasons for Socrates’s dramatic play are depersonalization and distance. I argue for viewing Socrates’s role-playing as a way to dramatize the inner dialogue that happens inside one’s mind in what we may call conscience. Hippias the sophist lacks a conscience: his focus is acquisitive as opposed to inquisitive. Plato has staged a pedagogical theater of Hippias’s failed lesson for the benefit of Plato’s audience, the listeners/readers of the dialogue."
+};
+const absOf=u=>abstracts[String(u).split("/rec/")[1]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-if($("themes"))$("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
+if($("themes"))$("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span>${absOf(p[2])?`<details class="abs"><summary>Abstract</summary><p>${esc(absOf(p[2]))}</p></details>`:""}</li>`).join("")}</ul></div>`).join("");
 if($("courses"))$("courses").innerHTML=courses.map(c=>`<li>${c[2]?`<a class="t" href="${esc(c[2])}">${esc(c[0])}</a>`:`<span class="t">${esc(c[0])}</span>`}<br><span class="v">${esc(c[1])}</span></li>`).join("");
 if($("talklist"))$("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}${t[5]?` · <a href="${esc(t[5])}">Recording</a>`:''}</span></span></li>`).join("");
 }
