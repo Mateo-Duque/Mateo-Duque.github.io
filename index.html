@@ -133,7 +133,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
 
 <section id="talks">
   <h2>Recent talks</h2>
-  <p class="lead">Selected lectures and conference papers. The full list is on the <a href="Mateo_Duque_CV.pdf">CV</a>.</p>
+  <p class="lead">Selected lectures, conference papers and commentaries. The full list is on the <a href="Mateo_Duque_CV.pdf">CV</a>.</p>
   <ol class="talks" id="talklist"></ol>
 </section>
 
@@ -180,15 +180,24 @@ const talks=[
  ["2026","Plato and Aristophanes: Philosophy as Double Alienation","Society for Ancient Greek Philosophy, Plato and Comedy panel"],
  ["2026","The Return of the Repressed: Family Drama of the Republic 8 and 9","Invited lectures, University of Sydney and University of Melbourne"],
  ["2026","“Still Is Still Moving to Me”: Parmenidean Being and the Block Universe","International Association for Presocratic Studies, Madrid",0,"https://www.presocraticstudies.org/iaps9-accepted-papers"],
+ ["2026","Philosophical Projects: Bringing Everyday Life into Intro to Philosophy","The Gadfly Symposium, Disruptive Pedagogies in Philosophy, Eastern Washington University",0,"https://philevents.org/event/show/144194"],
+ ["2026","Comments on John Proios, “The Dynamics of Social Transformation in Republic VIII”","19th West Coast Plato Workshop, Chapman University",0,"https://westcoastplatoworkshop.com/meeting2026.html"],
+ ["2026","Comments on Nicholas R. Baima, “Persuasion and Punishment in the Afterlife Myths of the Phaedo and the Gorgias”","47th Boston Area Colloquium in Ancient Philosophy, Saint Anselm College",0,"https://www.holycross.edu/document/bacap-47th-annual-program-202526"],
+ ["2026","Comments on Jessica Polish, “Perhaps Some of You May Think I am Jesting”","25th Ancient Philosophy Society conference, NYU",0,"https://www.ancientphilosophysociety.org/website/wp-content/uploads/2026/03/PROGRAM-APS-2026-final.pdf"],
  ["2026","Erotic Disorders: Platonic Models of Eros as Disordered Desire","University of Kentucky Graduate Conference, “Eros Across Time and Tradition”",1,"https://drive.google.com/file/d/1I5-9t8AM0K6XxCHtkmNbZ4Xw2szkXGwG/view?usp=sharing"],
  ["2025","Socrates' other, mimetic method","Hippias le sophiste, colloque international, Sorbonne, Paris",0,"https://drive.google.com/file/d/1Krej1VUGJNczoSkZOppHnuq2yONjrT8p/view?usp=sharing"],
  ["2025","Imitation (Mimēsis) as the Cleverest Form of Criticism","Symposium Platonicum on the Theaetetus, Universidad Complutense de Madrid",0,"https://platosociety.org/xiv-symposium-platonicum-programme-with-abstracts/"],
  ["2024","The Multiple Audience(s) of Socrates' Apologia","West Coast Plato Workshop, Seattle University"],
+ ["2024","Acting Out Philosophy: Socrates becoming Diotima in Plato's Symposium","Institute for Advanced Studies in the Humanities, Binghamton University",0,0,"https://drive.google.com/file/d/1ZeLI56py1-5yacvRdXBdqZrIQxcVTfTT/view?usp=drive_link"],
  ["2023","The figure of Aspasia in Plato's Menexenus","International Society for Socratic Studies, Rio de Janeiro"],
  ["2023","Another Socratic method: Socratic mimesis","University of Patras, Greece"],
  ["2023","To epieikes in Aristotle's Nicomachean Ethics 5.10","University of Hawaiʻi at Mānoa"],
  ["2022","Individuation in Heraclitus","International Association for Presocratic Studies, Delphi"],
- ["2022","Re-imagining the Pedagogy of the Platonic Academy","Symposium on the Heritage of Western Greece, Syracuse, Sicily"]
+ ["2022","Re-imagining the Pedagogy of the Platonic Academy","Symposium on the Heritage of Western Greece, Syracuse, Sicily"],
+ ["2021","“Socratic Mimēsis,” or the Poetic Imagining, of ‘the Laws’ in the Crito","Society for Ancient Greek Philosophy, Plato's Poetic Imagination panel",0,0,"https://binghamton.zoom.us/rec/share/6gStV3arHGT2zpX3dNXY5W-Oscp5sQUXKSN9IQQe9GKT3ZlTlFB1xu4itMQMurZg.TskAHzSlX9ID3Tc-"],
+ ["2021","Author-meets-Critics panel on William Altman's Ascent to the Good","Society for Ancient Greek Philosophy",0,0,"https://binghamton.zoom.us/rec/share/WCLIW4KndyJq7jGrUFJg-tOZKvjo-f-_hz2L903jq5pQr9T87IkRbFNTiqsNFHEK.BdloZOi24oMFlN2O"],
+ ["2021","Aristotle's To Epieikes: The Completion of Justice","Society for Ancient Greek Philosophy, Aristotle Work in Progress Group",0,0,"https://youtu.be/beFuVzsVo9Y"],
+ ["2021","Comments on Strandberg, “Protagoras and the Problem of False Opinions”","American Philosophical Association, Eastern Division",0,0,"https://youtu.be/IkcvpX_28p8"]
 ];
 const courses=[
  ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026"],
@@ -203,7 +212,7 @@ const courses=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
 document.getElementById("courses").innerHTML=courses.map(c=>`<li><span class="t">${esc(c[0])}</span><br><span class="v">${esc(c[1])}</span></li>`).join("");
-document.getElementById("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}</span></span></li>`).join("");
+document.getElementById("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}${t[5]?` · <a href="${esc(t[5])}">Recording</a>`:''}</span></span></li>`).join("");
 }</script>
 </body>
 </html>
