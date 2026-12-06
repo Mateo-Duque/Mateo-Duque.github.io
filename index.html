@@ -56,6 +56,8 @@ section h2{font-size:clamp(32px,3.6vw,42px);margin-bottom:10px}
 ul.pubs{list-style:none;margin:0;padding:0}
 .pubs li{padding:11px 0;border-top:1px solid var(--rule)}
 .pubs .t{font-weight:500;color:var(--ink)}
+a.t{color:inherit;text-decoration:underline;text-decoration-color:#6b6c72;text-underline-offset:4px}
+a.t:hover{color:#fff;text-decoration-color:var(--wine)}
 .pubs .v{color:var(--soft);font-size:15px}
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:44px 0 0;padding:0;list-style:none}
 .books li{padding:18px;background:var(--panel);border-radius:10px}
@@ -104,8 +106,8 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
     <li><a href="mailto:mduque@binghamton.edu">Email</a></li>
   </ul>
   <div class="featured">
-    <div><div class="k">Edited volume, 2022</div><div class="w"><i>The Bloomsbury Handbook of Plato</i>, 2nd ed.</div></div>
-    <div><div class="k">Article, 2026</div><div class="w">“(Re)-reading without Writing?” <i>Ancient Philosophy</i></div></div>
+    <div><div class="k">Edited volume, 2022</div><div class="w"><a class="t" href="https://philpapers.org/rec/PRETBH"><i>The Bloomsbury Handbook of Plato</i>, 2nd ed.</a></div></div>
+    <div><div class="k">Article, 2026</div><div class="w"><a class="t" href="https://philpapers.org/rec/DUQRWW">“(Re)-reading without Writing?”</a> <i>Ancient Philosophy</i></div></div>
     <div><div class="k">Keynote, 2026</div><div class="w">“Erotic Disorders,” University of Kentucky</div></div>
   </div>
 </header>
@@ -116,7 +118,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
   <div class="feature">
     <a href="https://www.bloomsbury.com/us/bloomsbury-handbook-of-plato-9781350227248/" class="cover"><img src="handbook-cover.jpg" alt="Cover of The Bloomsbury Handbook of Plato, edited by Gerald A. Press and Mateo Duque" width="440" height="636"></a>
     <div>
-      <h3>The Bloomsbury Handbook of Plato, 2nd edition</h3>
+      <h3><a class="t" href="https://philpapers.org/rec/PRETBH">The Bloomsbury Handbook of Plato, 2nd edition</a></h3>
       <p>Edited by Gerald Press and Mateo Duque. London: Bloomsbury, 2022. <a href="https://www.bloomsbury.com/ca/bloomsbury-handbook-of-plato-9781350227231/">Publisher’s page</a></p>
       <p class="note">Reviewed by Christopher J. Rowe in <i>Plato Journal</i> 25 (2024) and by Artur Pacewicz in <i>Censurae Librorum</i>. Includes my entries on “Comedy” and “Metatheatre”.</p>
     </div>
@@ -160,19 +162,19 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
 <script>{
 const themes=[
  {t:"Socratic mimēsis and performance",g:"μίμησις",d:"How Socrates does philosophy by imitating others, and how the dialogues perform the views they discuss.",p:[
-  ["(Re)-reading without Writing?: A Performative Contradiction in Plato's Phaedrus","Ancient Philosophy 46 (1): 89–103, 2026"],
-  ["An-other Socratic Method: Socratic mimēsis in the Hippias Major","Plato Journal 25: 45–54, 2024"],
-  ["Two Portraits of Protagoras in Plato: Theaetetus vs. Protagoras","Illinois Classical Studies 47 (2): 359–382, 2023"],
-  ["Performing Philosophy: The Pedagogy of Plato's Academy Reimagined","In Curcio, Ralkowski and Reid (eds.), Paideia and Performance, Parnassos Press, 87–106, 2023"],
-  ["'Οὐκ ἔστιν' (141e8): The Performative Contradiction of the First Hypothesis","In Brisson, Macé and Renaut (eds.), Plato's Parmenides, Academia Verlag, 347–354, 2022"]]},
+  ["(Re)-reading without Writing?: A Performative Contradiction in Plato's Phaedrus","Ancient Philosophy 46 (1): 89–103, 2026","https://philpapers.org/rec/DUQRWW"],
+  ["An-other Socratic Method: Socratic mimēsis in the Hippias Major","Plato Journal 25: 45–54, 2024","https://philpapers.org/rec/DUQASM"],
+  ["Two Portraits of Protagoras in Plato: Theaetetus vs. Protagoras","Illinois Classical Studies 47 (2): 359–382, 2023","https://philpapers.org/rec/DUQTPO"],
+  ["Performing Philosophy: The Pedagogy of Plato's Academy Reimagined","In Curcio, Ralkowski and Reid (eds.), Paideia and Performance, Parnassos Press, 87–106, 2023","https://philpapers.org/rec/DUQPPT"],
+  ["'Οὐκ ἔστιν' (141e8): The Performative Contradiction of the First Hypothesis","In Brisson, Macé and Renaut (eds.), Plato's Parmenides, Academia Verlag, 347–354, 2022","https://philpapers.org/rec/DUQEJE"]]},
  {t:"Women and foreigners in Plato",g:"ξένος",d:"The figures at the edges of the Athenian dialogues, and what Plato does with them.",p:[
-  ["Aspasia's Eidolon in Plato's Menexenus","In Carolina Araujo (ed.), Women in the Socratic Tradition, De Gruyter, 59–78, 2025"]]},
+  ["Aspasia's Eidolon in Plato's Menexenus","In Carolina Araujo (ed.), Women in the Socratic Tradition, De Gruyter, 59–78, 2025","https://philpapers.org/rec/DUQAEI"]]},
  {t:"Beauty, desire and images",g:"τὸ καλόν",d:"Plato's aesthetics: beauty, erōs and the pictures the soul paints for itself.",p:[
-  ["'Riches without Envy': Picturing the words of Philebus 40a10","In Mamary and Trexler Drees (eds.), Politeia: New Readings in the History of Philosophy, SUNY Press, 83–98, 2025"],
-  ["Two Passions in Plato: Diotima's To Kalon as a Reorientation of Imperialistic Erōs","In Reid and Leyh (eds.), Looking at Beauty, Parnassos Press–Fonte Aretusa, 95–110, 2019"]]},
+  ["'Riches without Envy': Picturing the words of Philebus 40a10","In Mamary and Trexler Drees (eds.), Politeia: New Readings in the History of Philosophy, SUNY Press, 83–98, 2025","https://philpapers.org/rec/DUQQWE"],
+  ["Two Passions in Plato: Diotima's To Kalon as a Reorientation of Imperialistic Erōs","In Reid and Leyh (eds.), Looking at Beauty, Parnassos Press–Fonte Aretusa, 95–110, 2019","https://philpapers.org/rec/DUQTPI"]]},
  {t:"Plato and comedy",g:"κωμῳδία",d:"What the dialogues share with Aristophanes and the comic stage.",p:[
-  ["Comedy","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 140–143"],
-  ["Metatheatre","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 287–289"]]}
+  ["Comedy","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 140–143","https://philpapers.org/rec/DUQEOQ-2"],
+  ["Metatheatre","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 287–289","https://philpapers.org/rec/DUQEOQ-2"]]}
 ];
 const talks=[
  ["2026","Plato and Aristophanes: Philosophy as Double Alienation","Society for Ancient Greek Philosophy, Plato and Comedy panel"],
@@ -199,7 +201,7 @@ const courses=[
  ["Philosophy as a Way of Life","Upper-division seminar · Fall 2021"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><span class="t">${esc(p[0])}</span><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
+document.getElementById("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
 document.getElementById("courses").innerHTML=courses.map(c=>`<li><span class="t">${esc(c[0])}</span><br><span class="v">${esc(c[1])}</span></li>`).join("");
 document.getElementById("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${esc(t[2])}</span></span></li>`).join("");
 }</script>
