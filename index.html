@@ -8,91 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: quiet, confident, a little theatrical; a gallery wall at night.
-   IDEA: the gallery: one large portrait hung beside a wall label (name, role, statement).
-   PICTURE: the full-height portrait; it stays beside the text on wide screens.
-   COLOUR and TYPE: charcoal ground, warm off-white text, one wine accent; Gentium Book Plus for names and titles, Inter for text.
-   LAYOUT: portrait column + content column on desktop; stacked on phones. Sections: Research by theme, Talks, Teaching, CV. */
-:root{color-scheme:dark;--bg:#18191b;--panel:#1f2023;--ink:#ecebe6;--soft:#a9a7a0;--mid:#cfcdc6;--rule:#34353a;--wine:#b5485c;--link:#e8b4bf}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
-a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:#fff}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.layout{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
-.portrait{position:sticky;top:0;height:100vh;overflow:hidden;background:#2a2b2e}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
-.main{padding:32px clamp(24px,6vw,88px) 0}
-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px;font-size:14px;font-weight:500}
-nav a{color:var(--ink);text-decoration:none;padding:10px 10px}
-nav a:hover,nav a:focus-visible{text-decoration:underline}
-.hero{min-height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:center;padding:48px 0 56px}
-.hero h1{font-size:clamp(46px,6.2vw,80px);line-height:1}
-.role{font-size:18px;color:var(--mid);margin:16px 0 0}
-.bar{width:56px;height:2px;background:var(--wine);margin:26px 0}
-.hero p{max-width:58ch;margin:0 0 14px;font-size:18px;color:#dcdad3}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #55565c;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
-.links a:hover{border-color:var(--ink)}
-.links a.primary{background:var(--ink);color:#18191b;border-color:transparent}
-.featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);padding-top:24px;margin-top:48px}
-.featured .k{font-size:13px;color:var(--soft)}
-.featured .w{font-family:"Gentium Book Plus",serif;font-size:19px;line-height:1.3;margin-top:4px}
-section{padding:72px 0;border-top:1px solid var(--rule)}
-section h2{font-size:clamp(32px,3.6vw,42px);margin-bottom:10px}
-.lead{color:var(--soft);max-width:62ch;margin:0 0 32px}
-.feature{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:start;padding:22px;background:var(--panel);border-radius:10px;margin-bottom:44px}
-.cover{display:block;border-radius:3px;overflow:hidden;box-shadow:0 12px 24px -12px #000}.cover img{display:block;width:100%;height:auto}
-.feature h3{font-size:22px;margin-bottom:6px}
-.feature p{margin:0 0 6px}
-.themes{display:grid;gap:40px}
-.theme h3{font-size:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
-.theme h3 i{font-weight:400;font-size:18px;color:var(--link)}
-.theme>p{color:var(--soft);margin:0 0 10px;max-width:62ch}
-ul.pubs{list-style:none;margin:0;padding:0}
-.pubs li{padding:11px 0;border-top:1px solid var(--rule)}
-.pubs .t{font-weight:500;color:var(--ink)}
-a.t{color:inherit;text-decoration:underline;text-decoration-color:#6b6c72;text-underline-offset:4px}
-a.t:hover{color:#fff;text-decoration-color:var(--wine)}
-.pubs .v{color:var(--soft);font-size:15px}
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:44px 0 0;padding:0;list-style:none}
-.books li{padding:18px;background:var(--panel);border-radius:10px}
-.books b{font-family:"Gentium Book Plus",serif;font-size:18px;display:block;line-height:1.25}
-.books span{color:var(--soft);font-size:14px}
-ol.talks{list-style:none;margin:0;padding:0}
-.talks li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--rule)}
-.talks .y{font-family:"Gentium Book Plus",serif;font-size:21px;color:var(--link);white-space:nowrap}
-.talks .p{color:var(--soft);font-size:15px}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--wine);color:#fff;margin-left:8px;vertical-align:2px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{padding:20px 22px;background:var(--panel);border-radius:10px}
-.card h3{font-size:20px;margin-bottom:6px}
-.card p{margin:0;color:var(--mid)}
-.sub{font-size:24px;margin:44px 0 6px}
-.note{font-size:15px;color:var(--soft)}
-footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
-.draft{position:fixed;right:12px;bottom:12px;z-index:9;background:var(--wine);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
-@media(max-width:860px){
- .layout{grid-template-columns:minmax(0,1fr)}
- .portrait{position:relative;height:auto;aspect-ratio:4/5;max-height:78vh}
- .main{padding-top:12px}
- nav{justify-content:flex-start;margin-left:-10px}
- .hero{min-height:0;padding:28px 0 40px}
- .featured,.cols{grid-template-columns:minmax(0,1fr)}
- .featured{gap:16px}
-}
-@media(max-width:560px){.feature{grid-template-columns:72px minmax(0,1fr);padding:16px}.talks li{grid-template-columns:minmax(0,1fr);gap:0}section{padding:52px 0}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="layout">
 <div class="portrait"><img src="portrait.jpg" alt="Portrait of Mateo Duque"></div>
 <div class="main">
-<nav aria-label="Main"><a href="#research">Research</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#cv">CV</a></nav>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="talks.html">Talks</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a></nav>
 
 <header class="hero" id="top">
   <h1>Mateo Duque</h1>
@@ -102,7 +24,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
   <p>I co-edited the second edition of <i>The Bloomsbury Handbook of Plato</i> with Gerald Press. I earned my PhD at the CUNY Graduate Center in 2020 and came to Binghamton as a Presidential Diversity Postdoctoral Fellow before joining the faculty in 2022.</p>
   <ul class="links">
     <li><a class="primary" href="Mateo_Duque_CV.pdf">Curriculum vitae (PDF)</a></li>
-    <li><a href="#research">Research</a></li>
+    <li><a href="research.html">Research</a></li>
     <li><a href="mailto:mduque@binghamton.edu">Email</a></li>
   </ul>
   <div class="featured">
@@ -112,108 +34,8 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
   </div>
 </header>
 
-<section id="research">
-  <h2>Research</h2>
-  <p class="lead">Grouped by theme. Each theme feeds one of three book projects in progress.</p>
-  <div class="feature">
-    <a href="https://www.bloomsbury.com/us/bloomsbury-handbook-of-plato-9781350227248/" class="cover"><img src="handbook-cover.jpg" alt="Cover of The Bloomsbury Handbook of Plato, edited by Gerald A. Press and Mateo Duque" width="440" height="636"></a>
-    <div>
-      <h3><a class="t" href="https://philpapers.org/rec/PRETBH">The Bloomsbury Handbook of Plato, 2nd edition</a></h3>
-      <p>Edited by Gerald Press and Mateo Duque. London: Bloomsbury, 2022. <a href="https://www.bloomsbury.com/ca/bloomsbury-handbook-of-plato-9781350227231/">Publisher’s page</a></p>
-      <p class="note">Reviewed by Christopher J. Rowe in <i>Plato Journal</i> 25 (2024) and by Artur Pacewicz in <i>Censurae Librorum</i>. Includes my entries on “Comedy” and “Metatheatre”.</p>
-    </div>
-  </div>
-  <div class="themes" id="themes"></div>
-  <ul class="books" aria-label="Book projects in progress">
-    <li><b>Socratic Mimēsis: In and Out of Character</b><span>Book in progress</span></li>
-    <li><b>The Foreign(er) in Plato</b><span>Book in progress</span></li>
-    <li><b>The Republic: A Family Drama</b><span>Book in progress</span></li>
-  </ul>
-</section>
-
-<section id="talks">
-  <h2>Recent talks</h2>
-  <p class="lead">Selected lectures, conference papers and commentaries. The full list is on the <a href="Mateo_Duque_CV.pdf">CV</a>.</p>
-  <ol class="talks" id="talklist"></ol>
-</section>
-
-<section id="teaching">
-  <h2>Teaching</h2>
-  <p class="lead">I teach ancient philosophy, aesthetics and introduction to philosophy, with an emphasis on philosophical projects that bring everyday life into the classroom.</p>
-  <div class="cols">
-    <div class="card"><h3>Philosophical Projects</h3><p>“Bringing Everyday Life into Intro to Philosophy,” on the <a href="https://blog.apaonline.org/2026/02/09/philosophical-projects-bringing-everyday-life-into-intro-to-philosophy-mateo-duque/">APA Blog</a>, February 2026, and a talk at the Gadfly Symposium on disruptive pedagogies, June 2026.</p></div>
-    <div class="card"><h3>Interviews</h3><p>“<a href="https://www.justasitsounds.com/episodes/episode-10">The Joys and Perils of Teaching</a>,” <i>Just As It Sounds</i> podcast, 2021. “<a href="https://www.binghamton.edu/news/story/2714/presidential-diversity-fellow-brings-ancient-philosophy-to-life">Presidential Diversity Fellow Brings Ancient Philosophy to Life</a>,” <i>BingUNews</i>, 2020.</p></div>
-  </div>
-  <h3 class="sub">Courses at Binghamton</h3>
-  <ul class="pubs" id="courses"></ul>
-  <p class="note" style="margin-top:14px">Before Binghamton I taught ethics, ancient philosophy and introductory courses at Fordham, Baruch, Lehman, City College and Brooklyn College (2012–2020). I advise graduate dissertations and undergraduate honors theses, and I run an Ancient Greek reading group.</p>
-</section>
-
-<section id="cv">
-  <h2>Curriculum vitae</h2>
-  <p class="lead">PhD, CUNY Graduate Center (2020). MA, CUNY Graduate Center (2014). BA in Philosophy, magna cum laude, University of South Florida (2010).</p>
-  <ul class="links" style="margin-top:0"><li><a class="primary" href="Mateo_Duque_CV.pdf">Download CV (PDF), December 2026</a></li></ul>
-  <p style="margin-top:24px">Contact: <a href="mailto:mduque@binghamton.edu">mduque@binghamton.edu</a> · Department of Philosophy, Binghamton University, Binghamton, NY</p>
-</section>
-
-<footer>Mateo Duque · Department of Philosophy, Binghamton University · © 2026</footer>
+<footer>Mateo Duque · Department of Philosophy, Binghamton University · <a href="mailto:mduque@binghamton.edu">mduque@binghamton.edu</a> · © 2026</footer>
 </div>
 </div>
-<script>{
-const themes=[
- {t:"Socratic mimēsis and performance",g:"μίμησις",d:"How Socrates does philosophy by imitating others, and how the dialogues perform the views they discuss.",p:[
-  ["(Re)-reading without Writing?: A Performative Contradiction in Plato's Phaedrus","Ancient Philosophy 46 (1): 89–103, 2026","https://philpapers.org/rec/DUQRWW"],
-  ["An-other Socratic Method: Socratic mimēsis in the Hippias Major","Plato Journal 25: 45–54, 2024","https://philpapers.org/rec/DUQASM"],
-  ["Two Portraits of Protagoras in Plato: Theaetetus vs. Protagoras","Illinois Classical Studies 47 (2): 359–382, 2023","https://philpapers.org/rec/DUQTPO"],
-  ["Performing Philosophy: The Pedagogy of Plato's Academy Reimagined","In Curcio, Ralkowski and Reid (eds.), Paideia and Performance, Parnassos Press, 87–106, 2023","https://philpapers.org/rec/DUQPPT"],
-  ["'Οὐκ ἔστιν' (141e8): The Performative Contradiction of the First Hypothesis","In Brisson, Macé and Renaut (eds.), Plato's Parmenides, Academia Verlag, 347–354, 2022","https://philpapers.org/rec/DUQEJE"]]},
- {t:"Women and foreigners in Plato",g:"ξένος",d:"The figures at the edges of the Athenian dialogues, and what Plato does with them.",p:[
-  ["Aspasia's Eidolon in Plato's Menexenus","In Carolina Araujo (ed.), Women in the Socratic Tradition, De Gruyter, 59–78, 2025","https://philpapers.org/rec/DUQAEI"]]},
- {t:"Beauty, desire and images",g:"τὸ καλόν",d:"Plato's aesthetics: beauty, erōs and the pictures the soul paints for itself.",p:[
-  ["'Riches without Envy': Picturing the words of Philebus 40a10","In Mamary and Trexler Drees (eds.), Politeia: New Readings in the History of Philosophy, SUNY Press, 83–98, 2025","https://philpapers.org/rec/DUQQWE"],
-  ["Two Passions in Plato: Diotima's To Kalon as a Reorientation of Imperialistic Erōs","In Reid and Leyh (eds.), Looking at Beauty, Parnassos Press–Fonte Aretusa, 95–110, 2019","https://philpapers.org/rec/DUQTPI"]]},
- {t:"Plato and comedy",g:"κωμῳδία",d:"What the dialogues share with Aristophanes and the comic stage.",p:[
-  ["Comedy","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 140–143","https://philpapers.org/rec/DUQEOQ"],
-  ["Metatheatre","Entry in Press and Duque (eds.), The Bloomsbury Handbook of Plato, 287–289","https://philpapers.org/rec/DUQEOQ-2"]]}
-];
-const talks=[
- ["2026","Plato and Aristophanes: Philosophy as Double Alienation","Society for Ancient Greek Philosophy, Plato and Comedy panel"],
- ["2026","The Return of the Repressed: Family Drama of the Republic 8 and 9","Invited lectures, University of Sydney and University of Melbourne"],
- ["2026","“Still Is Still Moving to Me”: Parmenidean Being and the Block Universe","International Association for Presocratic Studies, Madrid",0,"https://www.presocraticstudies.org/iaps9-accepted-papers"],
- ["2026","Philosophical Projects: Bringing Everyday Life into Intro to Philosophy","The Gadfly Symposium, Disruptive Pedagogies in Philosophy, Eastern Washington University",0,"https://philevents.org/event/show/144194"],
- ["2026","Comments on John Proios, “The Dynamics of Social Transformation in Republic VIII”","19th West Coast Plato Workshop, Chapman University",0,"https://westcoastplatoworkshop.com/meeting2026.html"],
- ["2026","Comments on Nicholas R. Baima, “Persuasion and Punishment in the Afterlife Myths of the Phaedo and the Gorgias”","47th Boston Area Colloquium in Ancient Philosophy, Saint Anselm College",0,"https://www.holycross.edu/document/bacap-47th-annual-program-202526"],
- ["2026","Comments on Jessica Polish, “Perhaps Some of You May Think I am Jesting”","25th Ancient Philosophy Society conference, NYU",0,"https://www.ancientphilosophysociety.org/website/wp-content/uploads/2026/03/PROGRAM-APS-2026-final.pdf"],
- ["2026","Erotic Disorders: Platonic Models of Eros as Disordered Desire","University of Kentucky Graduate Conference, “Eros Across Time and Tradition”",1,"https://drive.google.com/file/d/1I5-9t8AM0K6XxCHtkmNbZ4Xw2szkXGwG/view?usp=sharing"],
- ["2025","Socrates' other, mimetic method","Hippias le sophiste, colloque international, Sorbonne, Paris",0,"https://drive.google.com/file/d/1Krej1VUGJNczoSkZOppHnuq2yONjrT8p/view?usp=sharing"],
- ["2025","Imitation (Mimēsis) as the Cleverest Form of Criticism","Symposium Platonicum on the Theaetetus, Universidad Complutense de Madrid",0,"https://platosociety.org/xiv-symposium-platonicum-programme-with-abstracts/"],
- ["2024","The Multiple Audience(s) of Socrates' Apologia","West Coast Plato Workshop, Seattle University"],
- ["2024","Acting Out Philosophy: Socrates becoming Diotima in Plato's Symposium","Institute for Advanced Studies in the Humanities, Binghamton University",0,0,"https://drive.google.com/file/d/1ZeLI56py1-5yacvRdXBdqZrIQxcVTfTT/view?usp=drive_link"],
- ["2023","The figure of Aspasia in Plato's Menexenus","International Society for Socratic Studies, Rio de Janeiro"],
- ["2023","Another Socratic method: Socratic mimesis","University of Patras, Greece"],
- ["2023","To epieikes in Aristotle's Nicomachean Ethics 5.10","University of Hawaiʻi at Mānoa"],
- ["2022","Individuation in Heraclitus","International Association for Presocratic Studies, Delphi"],
- ["2022","Re-imagining the Pedagogy of the Platonic Academy","Symposium on the Heritage of Western Greece, Syracuse, Sicily"],
- ["2021","“Socratic Mimēsis,” or the Poetic Imagining, of ‘the Laws’ in the Crito","Society for Ancient Greek Philosophy, Plato's Poetic Imagination panel",0,0,"https://binghamton.zoom.us/rec/share/6gStV3arHGT2zpX3dNXY5W-Oscp5sQUXKSN9IQQe9GKT3ZlTlFB1xu4itMQMurZg.TskAHzSlX9ID3Tc-"],
- ["2021","Author-meets-Critics panel on William Altman's Ascent to the Good","Society for Ancient Greek Philosophy",0,0,"https://binghamton.zoom.us/rec/share/WCLIW4KndyJq7jGrUFJg-tOZKvjo-f-_hz2L903jq5pQr9T87IkRbFNTiqsNFHEK.BdloZOi24oMFlN2O"],
- ["2021","Aristotle's To Epieikes: The Completion of Justice","Society for Ancient Greek Philosophy, Aristotle Work in Progress Group",0,0,"https://youtu.be/beFuVzsVo9Y"],
- ["2021","Comments on Strandberg, “Protagoras and the Problem of False Opinions”","American Philosophical Association, Eastern Division",0,0,"https://youtu.be/IkcvpX_28p8"]
-];
-const courses=[
- ["Platonic and Socratic Mimēsis","Graduate seminar · Spring 2021, Spring 2026","https://sites.google.com/binghamton.edu/platonicandsocraticmimesis/home"],
- ["Plato and Aristotle: Republic and Ethics","Introductory undergraduate · Spring 2026","https://sites.google.com/view/platoandaristotle2026/home"],
- ["Plato and Aristotle: Survey","Introductory undergraduate · Spring 2023, 2024, 2025","https://sites.google.com/view/plato-and-aristotle/home"],
- ["Latin American Philosophy","Advanced undergraduate and graduate · Fall 2024","https://sites.google.com/view/latinamericanphilosophy/home"],
- ["The Stoics and Politics","Advanced PPL course · Fall 2023","https://docs.google.com/document/d/1znpeZv6DJC5vwF0HszgpWxoc_ESgP4Zol-BhTtfZIss/edit?usp=sharing"],
- ["Philosophy and Comedy","Advanced PPL course · Spring 2023","https://docs.google.com/document/d/1wpoDbvW3C4oEkOAOYTLhDFkpX4Pt5Z1ijV2Z4AJvx64/edit?usp=sharing"],
- ["Thinking Performance","Advanced seminar · Fall 2022","https://docs.google.com/document/d/1e34a93W_1uti1o3drwWvHDb7-psGdsUh_GU03AWlTzI/edit?usp=sharing"],
- ["Introduction to Philosophy","Introductory undergraduate · Fall 2022, 2023, 2024","https://sites.google.com/view/introphilbu2024/home"],
- ["Philosophy as a Way of Life","Advanced undergraduate · Fall 2021","https://docs.google.com/document/d/1viHKEfRVh3OBPcN9fTh4MZyvkrdDvyQib_12Z8sbG7Y/edit?usp=sharing"]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("themes").innerHTML=themes.map(x=>`<div class="theme"><h3>${esc(x.t)} <i lang="grc">${esc(x.g)}</i></h3><p>${esc(x.d)}</p><ul class="pubs">${x.p.map(p=>`<li><a class="t" href="${esc(p[2])}">${esc(p[0])}</a><br><span class="v">${esc(p[1])}</span></li>`).join("")}</ul></div>`).join("");
-document.getElementById("courses").innerHTML=courses.map(c=>`<li>${c[2]?`<a class="t" href="${esc(c[2])}">${esc(c[0])}</a>`:`<span class="t">${esc(c[0])}</span>`}<br><span class="v">${esc(c[1])}</span></li>`).join("");
-document.getElementById("talklist").innerHTML=talks.map(t=>`<li><span class="y">${t[0]}</span><span><span class="t">${esc(t[1])}</span>${t[3]?'<span class="tag">Keynote</span>':''}<br><span class="p">${t[4]?`<a href="${esc(t[4])}">${esc(t[2])}</a>`:esc(t[2])}${t[5]?` · <a href="${esc(t[5])}">Recording</a>`:''}</span></span></li>`).join("");
-}</script>
 </body>
 </html>
