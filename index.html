@@ -45,8 +45,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 section{padding:72px 0;border-top:1px solid var(--rule)}
 section h2{font-size:clamp(32px,3.6vw,42px);margin-bottom:10px}
 .lead{color:var(--soft);max-width:62ch;margin:0 0 32px}
-.feature{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:start;padding:22px;background:var(--panel);border-radius:10px;margin-bottom:44px}
-.cover{aspect-ratio:2/3;border-radius:3px;background:linear-gradient(160deg,#8e3346,#3f141d);color:#f6e6ea;display:flex;align-items:flex-end;padding:9px;font:700 12.5px/1.15 "Gentium Book Plus",serif;box-shadow:0 12px 24px -12px #000}
+.feature{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:start;padding:22px;background:var(--panel);border-radius:10px;margin-bottom:44px}
+.cover{display:block;border-radius:3px;overflow:hidden;box-shadow:0 12px 24px -12px #000}.cover img{display:block;width:100%;height:auto}
 .feature h3{font-size:22px;margin-bottom:6px}
 .feature p{margin:0 0 6px}
 .themes{display:grid;gap:40px}
@@ -114,7 +114,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--soft);fo
   <h2>Research</h2>
   <p class="lead">Grouped by theme. Each theme feeds one of three book projects in progress.</p>
   <div class="feature">
-    <div class="cover" aria-hidden="true">The Bloomsbury Handbook of Plato</div>
+    <a href="https://www.bloomsbury.com/us/bloomsbury-handbook-of-plato-9781350227248/" class="cover"><img src="handbook-cover.jpg" alt="Cover of The Bloomsbury Handbook of Plato, edited by Gerald A. Press and Mateo Duque" width="440" height="636"></a>
     <div>
       <h3>The Bloomsbury Handbook of Plato, 2nd edition</h3>
       <p>Edited by Gerald Press and Mateo Duque. London: Bloomsbury, 2022. <a href="https://www.bloomsbury.com/ca/bloomsbury-handbook-of-plato-9781350227231/">Publisher’s page</a></p>
