@@ -88,6 +88,7 @@ ol.sched{list-style:none;margin:0;padding:0}
 .row.next-up{background:linear-gradient(90deg,var(--panel),transparent);border-top-color:var(--wine)}
 .badge{font-size:12px;font-weight:600;color:var(--wine);margin-left:8px;white-space:nowrap}
 .mats{font-size:14px;color:var(--soft);margin-top:3px}
+.mats a.pdf{font-weight:500;display:inline-flex;align-items:center;min-height:32px}
 li.cal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:10px 0 10px;border-top:1px solid var(--rule)}
 li.cal p{margin:0;padding:9px 14px;background:var(--note);border-radius:8px;font-size:14.5px;color:var(--mid)}
 li.cal p+p{margin-top:6px}
@@ -189,7 +190,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 <main class="wrap">
 <section id="schedule">
   <h2>Schedule of readings</h2>
-  <p class="lead">Do the reading before the class it is listed under. Buffer days give us room to catch up, review or follow a good discussion further.</p>
+  <p class="lead">Do the reading before the class it is listed under. Each class links to its reading as a PDF in Google Drive. Buffer days give us room to catch up, review or follow a good discussion further.</p>
   <div class="chips" role="group" aria-label="Filter the schedule">
     <button class="chip" data-f="all" aria-pressed="true">All classes</button>
     <button class="chip" data-f="plato" aria-pressed="false">Plato</button>
@@ -331,7 +332,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
     <li><a href="https://plato.stanford.edu/entries/heraclitus/">Heraclitus</a><br><span class="v">Stanford Encyclopedia of Philosophy</span></li>
     <li><a href="https://historyofphilosophy.net/mccabe-on-heraclitus">M. M. McCabe on Heraclitus</a><br><span class="v">History of Philosophy without any Gaps</span></li>
     <li><a href="http://heraclitusfragments.com/files/ge.html">Heraclitus fragments</a><br><span class="v">Greek with facing translation</span></li>
-    <li><span class="ph">Class Google folder and reading PDFs to link</span></li>
+    <li><span class="ph">Class Google folder to link</span></li>
   </ul>
 </section>
 </main>
@@ -376,6 +377,8 @@ const S=[
  [28,"2027-05-05","buf","","[BUFFER] [LAST DAY OF CLASSES]"],
  ["n","Thu May 06 Reading day|Fri May 07 Final examinations|Sat May 08 - Sun May 09 Reading days|Mon May 10 - Thu May 13 Final examinations","2027-05-10"]
 ];
+// Reading PDFs in Mateo's Google Drive (anyone with the link can view)
+const L={2:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],3:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],4:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],5:[["Pythagoras and the Pythagoreans","1HAkV9ue1JlH3nB_YeLwYYugO09MaW7Uz"]],6:[["Meno","1REaGog1hDVk1etlvGQz4MQsfd-_zkjTn"]],7:[["Meno","1REaGog1hDVk1etlvGQz4MQsfd-_zkjTn"]],9:[["Heraclitus","1CPI8ZlLf1fTg1ApyoDJeLlRJSKoYqUOa"]],10:[["Parmenides","1_yQXrtSjYRDDKUlqZwG5AlyKGI3hQTvF"],["Zeno","1nyVcDriKppilgPSfq57BIDdw-KP0OTwH"],["Melissus","18k3oMWslMqRDn5l3GkEqFRmbftgKeWhI"]],11:[["Symposium","1UXGrPOQiRHxr0UMFl1mQtLWNT-pF5XZT"]],12:[["Symposium","1UXGrPOQiRHxr0UMFl1mQtLWNT-pF5XZT"]],14:[["Phaedrus","1dHBiSCIUnBObPyikKD4T0Sj-ByDELAgb"]],15:[["Phaedrus","1dHBiSCIUnBObPyikKD4T0Sj-ByDELAgb"]],17:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],18:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],19:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],20:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],21:[["Poetics","1YNLMUasIp1f9AES7sngSFvgj77f4HqIc"]],23:[["Physics","1ydNUFn5_9APdHMT6vRt6LTONjGvLcOwi"],["De Anima","16CiMEXfe-HrEC7dFc7hO5KpRJlkmK00C"]],24:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],25:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],26:[["Politics","12W4fFqaH6HW3vYGCu6_551eoJmOYwWDk"]],27:[["Politics","12W4fFqaH6HW3vYGCu6_551eoJmOYwWDk"]]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=(d,o)=>d.toLocaleDateString("en-US",o);
@@ -389,7 +392,7 @@ const sched=document.getElementById("sched");
 sched.innerHTML=S.map(r=>{
  if(r[0]==="n")return `<li class="cal">${'<span></span>'}<div>${r[1].split("|").map(x=>`<p>[${esc(x)}]</p>`).join("")}</div></li>`;
  const d=P(r[1]),isNext=next&&r===next;
- return `<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${r[5]?`<div class="mats">${esc(r[5])}</div>`:""}</div></li>`;
+ return `<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${(r[5]||L[r[0]])?`<div class="mats">${L[r[0]]?L[r[0]].map(x=>`<a class="pdf" href="https://drive.google.com/file/d/${x[1]}/view" target="_blank" rel="noopener">${esc(x[0])} (PDF)</a>`).join(" · "):""}${r[5]&&L[r[0]]?" · ":""}${r[5]?esc(r[5]):""}</div>`:""}</div></li>`;
 }).join("");
 // next box
 const nb=document.getElementById("nextbox");
