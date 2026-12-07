@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHIL 201 Plato and Aristotle</title>
+<meta name="claude:search" content="Course website for PHIL 201, Plato and Aristotle, Spring 2027: a class schedule of readings with filters, a term-at-a-glance strip of every class meeting, course basics, texts, grading, policies and resources. Styled like an academic personal site, with a serif title and a wine accent. Also known as a syllabus page or course homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, scholarly; the instructor's own site, now holding a course.
+   IDEA: the term as a frieze: every class meeting a stone in one long band, coloured by who we read.
+   PICTURE: the term-at-a-glance strip, Mon and Wed of each week, spring break as a gap; it is also the navigation into the schedule.
+   COLOUR and TYPE: charcoal or paper ground, wine for Plato, slate blue for Aristotle, ochre for the early Greek thinkers; Gentium Book Plus titles, Inter text.
+   LAYOUT: hero with title and strip, sticky section links, then Schedule, Basics, Course, Texts, Requirements, Policies, Resources. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf7,#18191b);--panel:light-dark(#f1efe9,#1f2023);--ink:light-dark(#1b1c1f,#ecebe6);--soft:light-dark(#5f5d58,#a9a7a0);--mid:light-dark(#3a3936,#cfcdc6);--rule:light-dark(#dcd9d1,#34353a);
+ --wine:light-dark(#9a3247,#c8566b);--link:light-dark(#8a2b3f,#e8b4bf);--ari:light-dark(#3c6788,#86b4d6);--pre:light-dark(#a87720,#d9b25e);--buf:light-dark(#c9c6be,#4a4b50);--note:light-dark(#fff4f0,#2a2023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.hero{padding:clamp(36px,6vw,80px) 0 36px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 14px}
+.hero h1{font-size:clamp(46px,7vw,86px);line-height:.98}
+.hero h1 i{font-weight:400;color:var(--wine)}
+.facts{margin:0;display:grid;gap:10px;font-size:16px}
+.facts div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding-top:9px}
+.facts dt{color:var(--soft);font-size:14px}.facts dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{border-color:var(--ink)}
+.links a.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.next{margin-top:30px;padding:14px 18px;background:var(--panel);border-radius:10px;border-left:3px solid var(--wine);font-size:15.5px}
+.next b{font-weight:600}
+/* term strip */
+.term{margin-top:40px;padding:22px 22px 14px;background:var(--panel);border-radius:14px}
+.term h2{font-size:22px;margin-bottom:4px}
+.term .sub{color:var(--soft);font-size:14px;margin:0 0 18px}
+.strip{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:6px;align-items:end}
+.wk{display:grid;grid-template-rows:auto 110px auto;gap:6px;text-align:center}
+.wk .flag{height:8px;display:flex;justify-content:center}
+.wk .flag span{width:7px;height:7px;border-radius:50%;background:var(--wine)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:110px}
+.cell{border:0;padding:0;border-radius:4px;background:var(--rule);opacity:.45;cursor:default;height:100%;width:100%}
+.cell.s{opacity:1;cursor:pointer;transition:transform .15s}
+.cell.s:hover{transform:translateY(-4px)}
+.cell.plato{background:var(--wine)}.cell.ari{background:var(--ari)}.cell.pre{background:var(--pre)}.cell.syl{background:var(--ink)}
+.cell.buf{background:transparent;border:1.5px dashed var(--soft)}
+.cell.now{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.wk.brk .pair{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--rule) 6px 7px);border-radius:4px}
+.wk.brk .cell{opacity:0}
+.wk.fin .pair{background:var(--rule);border-radius:4px;opacity:.7}
+.wk .lab{font-size:12px;color:var(--soft);line-height:1.2;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--mid)}
+.key li{display:flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:16px 12px}
+.nav a:hover{text-decoration:underline}
+section{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+section h2{font-size:clamp(32px,4vw,44px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:64ch;margin:0 0 28px}
+/* schedule */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font:500 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ol.sched{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:44px 118px minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--rule);align-items:baseline}
+.row .n{font-size:13px;color:var(--soft);text-align:right}
+.row .d{font-family:"Gentium Book Plus",serif;font-size:21px;white-space:nowrap}
+.row .d small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:var(--soft)}
+.who{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-right:8px;vertical-align:2px;color:#fff}
+.who.plato{background:var(--wine)}.who.ari{background:var(--ari)}.who.pre{background:var(--pre)}.who.syl{background:var(--ink);color:var(--bg)}
+.who.buf{background:transparent;color:var(--soft);border:1px dashed var(--soft)}
+.rd{font-size:17.5px}
+.rd.buffer{color:var(--soft);font-style:italic}
+.row.next-up{background:linear-gradient(90deg,var(--panel),transparent);border-top-color:var(--wine)}
+.badge{font-size:12px;font-weight:600;color:var(--wine);margin-left:8px;white-space:nowrap}
+.mats{font-size:14px;color:var(--soft);margin-top:3px}
+li.cal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:10px 0 10px;border-top:1px solid var(--rule)}
+li.cal p{margin:0;padding:9px 14px;background:var(--note);border-radius:8px;font-size:14.5px;color:var(--mid)}
+li.cal p+p{margin-top:6px}
+li.cal::before{content:"";}
+.sched.f li.cal{display:none}
+/* placeholders */
+.ph{display:inline-block;border:1.5px dashed var(--wine);color:var(--wine);border-radius:6px;padding:0 8px;font-size:.92em;font-style:italic;background:color-mix(in srgb,var(--wine) 6%,transparent)}
+.carry{font-size:13.5px;color:var(--soft);margin:-14px 0 22px}
+.carry b{color:var(--wine);font-weight:600}
+/* basics */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:22px 24px;background:var(--panel);border-radius:12px}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{margin:0 0 8px}
+dl.kv{margin:0;display:grid;gap:0}
+dl.kv div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--rule)}
+dl.kv div:first-child{border-top:0}
+dl.kv dt{color:var(--soft);font-size:14.5px}dl.kv dd{margin:0}
+ol.obj{margin:0;padding-left:22px}ol.obj li{margin:6px 0}
+.prose{max-width:68ch}
+.prose p{margin:0 0 14px}
+ul.books{list-style:none;margin:0;padding:0}
+.books li{padding:12px 0;border-top:1px solid var(--rule)}
+.books li:first-child{border-top:0}
+.books .t{font-family:"Gentium Book Plus",serif;font-size:18px}
+.books .v{color:var(--soft);font-size:14.5px;display:block}
+/* grading */
+.grades{display:grid;gap:12px;margin:0 0 30px;padding:0;list-style:none}
+.g{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 48px;gap:14px;align-items:center}
+.g .bar{height:14px;background:var(--rule);border-radius:999px;overflow:hidden}
+.g .bar i{display:block;height:100%;background:var(--wine);border-radius:999px}
+.g .p{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.reqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{font-size:13.5px;color:var(--soft);font-weight:500;border-top:0}
+td.dt{white-space:nowrap}
+ul.res{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.res li{break-inside:avoid;padding:7px 0}
+.res .v{color:var(--soft);font-size:14px}
+footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+.draft{position:fixed;right:12px;bottom:12px;z-index:9;background:var(--wine);color:#fff;font-size:13px;padding:5px 13px;border-radius:999px}
+@media(max-width:860px){.top,.cols,.reqs{grid-template-columns:minmax(0,1fr)}ul.res{columns:1}}
+@media(max-width:600px){
+ .strip{gap:3px}.wk{grid-template-rows:auto 84px auto}.pair{height:84px;gap:2px}.wk .lab{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);height:34px}
+ .term{padding:16px 12px 12px}
+ .row{grid-template-columns:minmax(0,1fr);gap:2px}.row .n{text-align:left}
+ .row .d{font-size:19px}.row .d small{display:inline;margin-left:8px}
+ li.cal{grid-template-columns:minmax(0,1fr)}
+ .g{grid-template-columns:minmax(0,1fr) 48px}.g .bar{grid-column:1/-1;grid-row:2}
+ dl.kv div,.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+ table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="draft">Draft</div>
+
+<header class="hero wrap" id="top">
+  <div class="top">
+    <div>
+      <p class="kicker">PHIL 201 · Spring 2027 · Binghamton University</p>
+      <h1>Plato <i>and</i> Aristotle</h1>
+    </div>
+    <dl class="facts">
+      <div><dt>Meets</dt><dd>Mondays and Wednesdays, 9:45am–11:15am</dd></div>
+      <div><dt>Where</dt><dd>Main Campus · University Union · Room 202</dd></div>
+      <div><dt>Instructor</dt><dd>Professor Mateo Duque · <a href="mailto:mduque@binghamton.edu">mduque@binghamton.edu</a></dd></div>
+    </dl>
+  </div>
+  <ul class="links">
+    <li><a class="primary" href="#schedule">Schedule of readings</a></li>
+    <li><a href="#requirements">Assignments and grading</a></li>
+    <li><a href="#basics">Office hours</a></li>
+  </ul>
+  <div class="next" id="nextbox" aria-live="polite"></div>
+
+  <div class="term" aria-labelledby="termh">
+    <h2 id="termh">The term at a glance</h2>
+    <p class="sub">Each bar is one class meeting, Monday then Wednesday. Select one to jump to its reading.</p>
+    <div class="strip" id="strip"></div>
+    <ul class="key">
+      <li><span class="sw" style="background:var(--wine)"></span>Plato</li>
+      <li><span class="sw" style="background:var(--pre)"></span>Early Greek thinkers</li>
+      <li><span class="sw" style="background:var(--ari)"></span>Aristotle</li>
+      <li><span class="sw" style="border:1.5px dashed var(--soft)"></span>Buffer day</li>
+      <li><span class="sw" style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--soft) 3px 4px)"></span>Spring break</li>
+      <li><span class="sw" style="background:var(--wine);border-radius:50%;width:8px;height:8px"></span>Calendar deadline that week</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#schedule">Schedule</a><a href="#basics">Course basics</a><a href="#about">About the course</a><a href="#texts">Texts</a><a href="#requirements">Requirements</a><a href="#policies">Policies</a><a href="#resources">Resources</a>
+</div></nav>
+
+<main class="wrap">
+<section id="schedule">
+  <h2>Schedule of readings</h2>
+  <p class="lead">Do the reading before the class it is listed under. Buffer days give us room to catch up, review or follow a good discussion further.</p>
+  <div class="chips" role="group" aria-label="Filter the schedule">
+    <button class="chip" data-f="all" aria-pressed="true">All classes</button>
+    <button class="chip" data-f="plato" aria-pressed="false">Plato</button>
+    <button class="chip" data-f="pre" aria-pressed="false">Early Greek thinkers</button>
+    <button class="chip" data-f="ari" aria-pressed="false">Aristotle</button>
+    <button class="chip" data-f="buf" aria-pressed="false">Buffer days</button>
+  </div>
+  <ol class="sched" id="sched"></ol>
+</section>
+
+<section id="basics">
+  <h2>Course basics</h2>
+  <p class="lead">Who, where and when. Write early and often: if you miss a class or are stuck on a reading, come to office hours or send a polite email.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Course</h3>
+      <dl class="kv">
+        <div><dt>Course</dt><dd>PHIL 201, Plato and Aristotle <span class="ph">CRN and any cross-listing to add</span></dd></div>
+        <div><dt>Meetings</dt><dd>Mondays and Wednesdays, 9:45am–11:15am</dd></div>
+        <div><dt>Location</dt><dd>Main Campus, University Union, Room 202</dd></div>
+        <div><dt>First class</dt><dd>Wednesday, January 20</dd></div>
+        <div><dt>Last class</dt><dd>Wednesday, May 5</dd></div>
+        <div><dt>Online</dt><dd><span class="ph">Brightspace and Perusall links to add</span></dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>People</h3>
+      <dl class="kv">
+        <div><dt>Instructor</dt><dd>Mateo Duque<br><a href="mailto:mduque@binghamton.edu">mduque@binghamton.edu</a></dd></div>
+        <div><dt>Office hours</dt><dd><span class="ph">Office, days and times to add</span><br><span style="font-size:14.5px;color:var(--soft)">Zoom meetings can be arranged by email.</span></dd></div>
+        <div><dt>Grader</dt><dd><span class="ph">Name and email to add</span></dd></div>
+        <div><dt>Discussion sections</dt><dd><span class="ph">TAs, times and rooms to add</span></dd></div>
+      </dl>
+      <p style="margin-top:14px;font-size:14.5px;color:var(--soft)">Office hours are not only for problems. Come talk about the readings.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About the course</h2>
+  <div class="cols">
+    <div class="prose">
+      <h3 style="font-size:22px;margin-bottom:10px">Description</h3>
+      <p>Raphael put Plato and Aristotle at the center of <i>The School of Athens</i>, and this course puts them at the center of ancient Greek philosophy. We read four of Plato’s dialogues, the <i>Gorgias</i>, <i>Meno</i>, <i>Symposium</i> and <i>Phaedrus</i>, on rhetoric, virtue, learning, love and beauty, alongside some of the early Greek thinkers sometimes called the Pre-Socratics: the Pythagoreans, Heraclitus and the Eleatics.</p>
+      <p>We then turn to Aristotle: the <i>Eudemian Ethics</i>, the <i>Rhetoric</i>, the <i>Poetics</i> and the <i>Politics</i>, with selections from the <i>Physics</i> and <i>De Anima</i>.</p>
+      <p>The course is open to majors and non-majors, has no prerequisites, and is appropriate for first-year students. It carries Writing (W), Information Literacy (I), Critical Thinking (T) and Humanities (H) credit.</p>
+      <p><span class="ph">Draft description: edit freely, and confirm the W, I, T, H designations for 2027</span></p>
+    </div>
+    <div class="card">
+      <h3>Objectives</h3>
+      <ol class="obj">
+        <li>Read and engage with difficult historical texts.</li>
+        <li>Recall the central arguments and concepts of these ancient philosophers.</li>
+        <li>Place the works in their social and historical context.</li>
+        <li>Develop skills in analyzing concepts, forming and assessing arguments, and thinking, writing and speaking critically.</li>
+        <li>Encourage lasting personal change, the hardest of these to assess.</li>
+      </ol>
+      <p class="carry" style="margin:14px 0 0"><b>Carried over from Spring 2026.</b> Confirm for 2027.</p>
+    </div>
+  </div>
+</section>
+
+<section id="texts">
+  <h2>Texts</h2>
+  <p class="lead">Bring the assigned text to every class, in print or on a screen you can mark up.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Required</h3>
+      <ul class="books">
+        <li><span class="t">Plato, <i>Complete Works</i></span><span class="v">Edited by John M. Cooper and D. S. Hutchinson. Hackett. Cited in the schedule as “Cooper”.</span></li>
+        <li><span class="t"><i>Philosophy Before Socrates</i></span><span class="v">Translated and edited by Richard D. McKirahan. Hackett. Cited as “PBS”.</span></li>
+        <li><span class="t">Aristotle</span><span class="v"><span class="ph">Editions for the Eudemian Ethics, Rhetoric, Poetics, Politics, Physics and De Anima to add</span></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>For reference, not required</h3>
+      <ul class="books">
+        <li><span class="t">Debra Nails, <i>The People of Plato</i></span><span class="v">A prosopography of the people in the dialogues.</span></li>
+        <li><span class="t"><i>The Bloomsbury Handbook of Plato</i></span><span class="v">Edited by Gerald Press and Mateo Duque.</span></li>
+        <li><span class="t"><i>The Bloomsbury Companion to Aristotle</i></span><span class="v">Edited by Claudia Baracchi.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <h2>Requirements</h2>
+  <p class="lead">How your final grade is made up.</p>
+  <p class="carry"><b>Carried over from Spring 2025 and 2026.</b> Confirm the weights and details for 2027.</p>
+  <ul class="grades" id="grades"></ul>
+  <div class="reqs" id="reqs"></div>
+
+  <h3 style="font-size:26px;margin:44px 0 12px">Deadlines</h3>
+  <table class="stack">
+    <thead><tr><th>Assignment</th><th>Step</th><th>Due</th></tr></thead>
+    <tbody>
+      <tr><td>Paper on Plato</td><td>Topic paragraph · two outside references · thesis and outline · paper</td><td><span class="ph">Dates to add</span></td></tr>
+      <tr><td>Friendship project</td><td>Read Eudemian Ethics 7 (Wed Mar 24) · journal week · section discussion · essay</td><td><span class="ph">Dates to add</span></td></tr>
+      <tr><td>Paper on Aristotle</td><td>Topic paragraph · two outside references · thesis and outline · take-home final paper</td><td><span class="ph">Dates to add</span></td></tr>
+      <tr><td>Agora posts</td><td>Midterm checkpoint (at least 5 posts) · all posts</td><td><span class="ph">Dates to add</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="policies">
+  <h2>Policies</h2>
+  <p class="carry" style="margin-top:0"><b>The first three are carried over from Spring 2026.</b> Confirm for 2027.</p>
+  <div class="cols">
+    <div class="card"><h3>Late work</h3><p>Late assignments lose half a letter grade for each day they are late, unless there is a documented emergency. Extensions must be arranged at least 48 hours in advance.</p></div>
+    <div class="card"><h3>Generative AI</h3><p>I discourage using generative AI in this course. If you do use it, submit a report with the prompts you gave and the responses you received.</p></div>
+    <div class="card"><h3>Plagiarism</h3><p>Complete Indiana University’s plagiarism tutorial and test, and email your certificate to the grader. <span class="ph">Deadline and link to add</span></p></div>
+    <div class="card"><h3>University statements</h3><p><span class="ph">Academic honesty, accessibility services, credit hours, chosen names and pronouns, and campus resources such as the Writing Center: your 2027 text to add</span></p></div>
+  </div>
+</section>
+
+<section id="resources">
+  <h2>Resources</h2>
+  <p class="lead">Places to go when you want to hear another voice on the readings.</p>
+  <ul class="res">
+    <li><a href="https://www.greecepodcast.com/">Ancient Greece Declassified</a><br><span class="v">Podcast on ancient Greek history and philosophy</span></li>
+    <li><a href="https://partiallyexaminedlife.com/">The Partially Examined Life</a><br><span class="v">Podcast on philosophical texts</span></li>
+    <li><a href="https://thepanpsycast.com/">The Panpsycast</a><br><span class="v">Philosophy podcast</span></li>
+    <li><a href="https://www.bbc.co.uk/programmes/p01h9vvk">In Our Time: Ancient Greece</a><br><span class="v">BBC Radio 4 archive</span></li>
+    <li><a href="https://plato.stanford.edu/entries/presocratics/">Presocratic Philosophy</a><br><span class="v">Stanford Encyclopedia of Philosophy</span></li>
+    <li><a href="https://plato.stanford.edu/entries/pythagoras/">Pythagoras</a><br><span class="v">Stanford Encyclopedia of Philosophy</span></li>
+    <li><a href="https://plato.stanford.edu/entries/heraclitus/">Heraclitus</a><br><span class="v">Stanford Encyclopedia of Philosophy</span></li>
+    <li><a href="https://historyofphilosophy.net/mccabe-on-heraclitus">M. M. McCabe on Heraclitus</a><br><span class="v">History of Philosophy without any Gaps</span></li>
+    <li><a href="http://heraclitusfragments.com/files/ge.html">Heraclitus fragments</a><br><span class="v">Greek with facing translation</span></li>
+    <li><span class="ph">Class Google folder and reading PDFs to link</span></li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">PHIL 201 · Plato and Aristotle · Spring 2027 · <a href="https://mateoduque.com/">Mateo Duque</a>, Department of Philosophy, Binghamton University</div></footer>
+
+<script>{
+// Schedule: Mateo's text, verbatim. k: plato | pre | ari | buf | syl
+const S=[
+ [1,"2027-01-20","syl","","SYLLABUS"],
+ [2,"2027-01-25","plato","Plato","Gorgias (447a–481b)"],
+ [3,"2027-01-27","plato","Plato","Gorgias (481b–506c)"],
+ [4,"2027-02-01","plato","Plato","Gorgias (506c–527e)"],
+ ["n","Course add/drop deadline at 11:59 p.m.","2027-02-01"],
+ [5,"2027-02-03","pre","","Pythagoras of Samos and the Pythagoreans","PBS pp. 79–111"],
+ [6,"2027-02-08","plato","Plato","Meno (70a–86c)"],
+ [7,"2027-02-10","plato","Plato","Meno (86c–100b)"],
+ [8,"2027-02-15","buf","","[BUFFER]"],
+ [9,"2027-02-17","pre","","Heraclitus of Ephesus","PBS pp. 112–144"],
+ [10,"2027-02-22","pre","","Parmenides of Elea; Zeno of Elea; Melissus of Samos","PBS pp. 145–173, 174–192, 293–302"],
+ ["n","Mon Feb 22-Fri Feb 26 Academic Assessment Days","2027-02-22"],
+ [11,"2027-02-24","plato","Plato","Symposium (172a–194d)"],
+ [12,"2027-03-01","plato","Plato","Symposium (194e–223d)"],
+ [13,"2027-03-03","buf","","[BUFFER]"],
+ ["n","SPRING BREAK Sat Mar 6-Sun Mar 14|NO CLASSES Mar 8 and 10","2027-03-08"],
+ [14,"2027-03-15","plato","Plato","Phaedrus (227a–257b)"],
+ [15,"2027-03-17","plato","Plato","Phaedrus (257c–279c)"],
+ [16,"2027-03-22","buf","","[BUFFER]"],
+ [17,"2027-03-24","ari","Aristotle","Eudemian Ethics 7 (for Friendship project)"],
+ [18,"2027-03-29","ari","Aristotle","Rhetoric 1"],
+ ["n","Course withdrawal deadline at 11:59 p.m. Grade option change deadline at 4:30 p.m.","2027-03-29"],
+ [19,"2027-03-31","ari","Aristotle","Rhetoric 2"],
+ [20,"2027-04-05","ari","Aristotle","Rhetoric 3"],
+ [21,"2027-04-07","ari","Aristotle","Poetics"],
+ [22,"2027-04-12","buf","","[BUFFER]"],
+ [23,"2027-04-14","ari","Aristotle","Physics 2 and De Anima 2"],
+ [24,"2027-04-19","ari","Aristotle","Eudemian Ethics 1 and 2"],
+ ["n","Wed Apr 21 Friday classes meeting (not Wednesday) Classes dismiss at 1:15 p.m. (Passover)|Thu Apr 22 - Fri Apr 23 No classes (Passover)","2027-04-19"],
+ [25,"2027-04-26","ari","Aristotle","Eudemian Ethics 6 and 8"],
+ [26,"2027-04-28","ari","Aristotle","Politics 1-2.5"],
+ [27,"2027-05-03","ari","Aristotle","Politics 3"],
+ [28,"2027-05-05","buf","","[BUFFER] [LAST DAY OF CLASSES]"],
+ ["n","Thu May 06 Reading day|Fri May 07 Final examinations|Sat May 08 - Sun May 09 Reading days|Mon May 10 - Thu May 13 Final examinations","2027-05-10"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=(d,o)=>d.toLocaleDateString("en-US",o);
+const WHO={plato:"Plato",ari:"Aristotle",pre:"Early Greek",buf:"Buffer",syl:"Syllabus"};
+const ital=t=>esc(t).replace(/^(Gorgias|Meno|Symposium|Phaedrus|Eudemian Ethics|Rhetoric|Poetics|Physics|Politics)/,"<i>$1</i>").replace(/De Anima/,"<i>De Anima</i>");
+const sessions=S.filter(r=>r[0]!=="n");
+const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+const next=sessions.find(r=>P(r[1])>=today);
+// schedule list
+const sched=document.getElementById("sched");
+sched.innerHTML=S.map(r=>{
+ if(r[0]==="n")return `<li class="cal">${'<span></span>'}<div>${r[1].split("|").map(x=>`<p>[${esc(x)}]</p>`).join("")}</div></li>`;
+ const d=P(r[1]),isNext=next&&r===next;
+ return `<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${r[5]?`<div class="mats">${esc(r[5])}</div>`:""}</div></li>`;
+}).join("");
+// next box
+const nb=document.getElementById("nextbox");
+if(next){const d=P(next[1]);nb.innerHTML=`<b>${today<P("2027-01-20")?"First class":"Next class"}: ${esc(fmt(d,{weekday:"long",month:"long",day:"numeric"}))}.</b> ${next[3]?esc(next[3])+", ":""}${ital(next[4])}. <a href="#s${next[0]}">See it in the schedule</a>`}
+else nb.innerHTML="<b>Classes have ended.</b> Good luck with your final work.";
+// term strip: weeks from Mon Jan 18 to Mon May 10
+const strip=document.getElementById("strip"),byDate={};sessions.forEach(r=>byDate[r[1]]=r);
+const flagWeeks=new Set(S.filter(r=>r[0]==="n").map(r=>r[2]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+let html="";
+for(let w=0;w<17;w++){
+ const mon=new Date(2027,0,18+7*w),wed=new Date(2027,0,20+7*w),mi=iso(mon);
+ const brk=mi==="2027-03-08",fin=mi==="2027-05-10";
+ const flag=[...flagWeeks].some(f=>{const fd=P(f);return fd>=mon&&fd<new Date(2027,0,25+7*w)});
+ const cell=d=>{const r=byDate[iso(d)];if(!r)return `<span class="cell" aria-hidden="true"></span>`;
+  return `<button class="cell s ${r[2]}${next===r?" now":""}" data-go="s${r[0]}" title="${esc(fmt(d,{weekday:"short",month:"short",day:"numeric"}))}: ${esc((r[3]?r[3]+" · ":"")+r[4])}" aria-label="Class ${r[0]}, ${esc(fmt(d,{month:"long",day:"numeric"}))}: ${esc(r[4])}"></button>`};
+ html+=`<div class="wk${brk?" brk":""}${fin?" fin":""}" ${brk?'title="Spring break"':fin?'title="Final examinations"':""}><div class="flag">${flag&&!fin?"<span></span>":""}</div><div class="pair">${cell(mon)}${cell(wed)}</div><div class="lab">${brk?"Break":fin?"Finals":fmt(mon,{month:"short",day:"numeric"})}</div></div>`;
+}
+strip.innerHTML=html;
+strip.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;
+ const el=document.getElementById(b.dataset.go);setFilter("all");el.scrollIntoView({block:"center"});el.animate&&el.animate([{background:"var(--note)"},{background:"transparent"}],{duration:1400})});
+// filters
+const chips=[...document.querySelectorAll(".chip")];
+function setFilter(f){chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
+ sched.classList.toggle("f",f!=="all");
+ sched.querySelectorAll("li.row").forEach(li=>li.hidden=f!=="all"&&!li.classList.contains("k-"+f));
+ try{localStorage.setItem("phil201f",f)}catch(e){}}
+chips.forEach(c=>c.addEventListener("click",()=>setFilter(c.dataset.f)));
+try{const f=localStorage.getItem("phil201f");if(f&&chips.some(c=>c.dataset.f===f))setFilter(f)}catch(e){}
+// grading
+const G=[
+ ["Two papers, one on Plato and one on Aristotle",30,"Papers","About 1,500 words each (roughly five double-spaced pages), 15% each, built in steps: a topic paragraph, two outside philosophical references, a thesis and outline, then the paper."],
+ ["Agora posts on Brightspace",20,"Agora posts","At least ten posts of 350 words or more on the assigned reading, written before 9am on the day of class. Your top ten count, at most three a week, with at least five before the midterm checkpoint and five after."],
+ ["In-class reading assessments",15,"Reading assessments","Short in-class quizzes, about one a week. An outstanding answer can earn a bonus point that offsets an earlier zero."],
+ ["Discussion section participation",15,"Discussion sections","Attendance and participation in your weekly section, assessed by your TA, often through short writing prompts."],
+ ["Perusall exercises",10,"Perusall","Three social-annotation exercises, each with about 8 to 10 substantive comments spread across the reading."],
+ ["Friendship project",10,"Friendship project","Begins with Aristotle’s Eudemian Ethics 7 on March 24. Keep a daily friendship journal for one week, discuss it with a small group outside class, present your group’s findings to your section, then write a 1,000-word essay on what you learned."]
+];
+document.getElementById("grades").innerHTML=G.map(g=>`<li class="g"><span>${esc(g[0])}</span><span class="bar" aria-hidden="true"><i style="width:${g[1]/30*100}%"></i></span><span class="p">${g[1]}%</span></li>`).join("");
+document.getElementById("reqs").innerHTML=G.map(g=>`<div class="card"><h3>${esc(g[2])} <span style="font:500 15px Inter,sans-serif;color:var(--soft)">${g[1]}%</span></h3><p>${esc(g[3])}</p></div>`).join("");
+}</script>
+</body>
+</html>
