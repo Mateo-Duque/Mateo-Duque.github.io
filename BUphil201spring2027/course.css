@@ -73,15 +73,14 @@ ol.sched{list-style:none;margin:0;padding:0}
 .who.plato{background:var(--wine)}.who.ari{background:var(--ari)}.who.pre{background:var(--pre)}.who.syl{background:var(--ink);color:var(--bg)}
 .who.buf{background:transparent;color:var(--soft);border:1px dashed var(--soft)}
 .rd{font-size:17.5px}
-.rd.buffer{color:var(--soft);font-style:italic}
+.rd.buffer{color:var(--wine);font-weight:500}
 .row.next-up{background:linear-gradient(90deg,var(--panel),transparent);border-top-color:var(--wine)}
 .badge{font-size:12px;font-weight:600;color:var(--wine);margin-left:8px;white-space:nowrap}
 .mats{font-size:14px;color:var(--soft);margin-top:3px}
 .mats a.pdf{font-weight:500;display:inline-flex;align-items:center;min-height:32px}
-li.cal{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:10px 0 10px;border-top:1px solid var(--rule)}
-li.cal p{margin:0;padding:9px 14px;background:var(--note);border-radius:8px;font-size:14.5px;color:var(--mid)}
+li.cal{display:block;padding:12px 0;border-top:1px solid var(--rule)}
+li.cal p{margin:0;padding:12px 18px;background:color-mix(in srgb,var(--wine) 9%,var(--bg));border-left:3px solid var(--wine);border-radius:4px;font:500 17.5px/1.5 Inter,system-ui,sans-serif;color:var(--wine)}
 li.cal p+p{margin-top:6px}
-li.cal::before{content:"";}
 .sched.f li.cal{display:none}
 /* placeholders */
 .ph{display:inline-block;border:1.5px dashed var(--wine);color:var(--wine);border-radius:6px;padding:0 8px;font-size:.92em;font-style:italic;background:color-mix(in srgb,var(--wine) 6%,transparent)}
@@ -126,7 +125,6 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
  .term{padding:16px 12px 12px}
  .row{grid-template-columns:minmax(0,1fr);gap:2px}.row .n{text-align:left}
  .row .d{font-size:19px}.row .d small{display:inline;margin-left:8px}
- li.cal{grid-template-columns:minmax(0,1fr)}
  .g{grid-template-columns:minmax(0,1fr) 48px}.g .bar{grid-column:1/-1;grid-row:2}
  dl.kv div,.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
  table{font-size:13.5px}

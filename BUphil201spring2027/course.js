@@ -49,7 +49,7 @@ const next=sessions.find(r=>P(r[1])>=today);
 // schedule list
 const sched=document.getElementById("sched");
 if(sched)sched.innerHTML=S.map(r=>{
- if(r[0]==="n")return `<li class="cal">${'<span></span>'}<div>${r[1].split("|").map(x=>`<p>[${esc(x)}]</p>`).join("")}</div></li>`;
+ if(r[0]==="n")return `<li class="cal"><div>${r[1].split("|").map(x=>`<p>[${esc(x)}]</p>`).join("")}</div></li>`;
  const d=P(r[1]),isNext=next&&r===next;
  return `<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${(r[5]||L[r[0]])?`<div class="mats">${L[r[0]]?L[r[0]].map(x=>`<a class="pdf" href="https://drive.google.com/file/d/${x[1]}/view" target="_blank" rel="noopener">${esc(x[0])} (PDF)</a>`).join(" · "):""}${r[5]&&L[r[0]]?" · ":""}${r[5]?esc(r[5]):""}</div>`:""}</div></li>`;
 }).join("");
