@@ -163,3 +163,10 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 .wordmark img{display:block;width:100%;max-width:640px;height:auto}
 :root[data-theme=dark] .wordmark img{filter:invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wordmark img{filter:invert(1)}}
+.intro{text-align:center}
+.intro .kicker{margin-bottom:18px}
+.intro .wordmark img{margin:0 auto;max-width:820px}
+.art{max-width:1000px;margin:36px auto 0}
+.art figcaption{text-align:center}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:44px}
+@media(max-width:860px){.below{grid-template-columns:minmax(0,1fr)}}
