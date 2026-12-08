@@ -185,3 +185,4 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 .pic.mid img{max-width:600px}
 .figh{margin:48px 0 16px;font-size:26px}
 .endpic{margin:0 0 40px}
+.busts img[src="parmenides.jpg"]{object-position:center 15%}
