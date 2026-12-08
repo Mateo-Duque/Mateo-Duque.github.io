@@ -193,3 +193,7 @@ ul.om li{padding:4px 0;max-width:78ch}
 #resources p.v{color:var(--soft);margin:0 0 6px}
 .me{display:block;width:160px;height:160px;object-fit:cover;object-position:center 20%;border-radius:50%;margin:4px 0 14px}
 .rnote{margin:6px 0 0;font-size:14.5px;color:var(--wine);font-weight:500}
+.books li.hascover{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.books li.hascover > div{display:flex;flex-direction:column}
+.cover{width:72px;height:auto;border-radius:2px;box-shadow:0 4px 12px -4px rgba(0,0,0,.45)}
+.cover.set{box-shadow:none;border-radius:0}
