@@ -191,5 +191,5 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 ul.om{margin:0;padding-left:20px}
 ul.om li{padding:4px 0;max-width:78ch}
 #resources p.v{color:var(--soft);margin:0 0 6px}
-.me{display:block;width:120px;height:120px;object-fit:cover;object-position:center 20%;border-radius:50%;margin:4px 0 14px}
+.me{display:block;width:160px;height:160px;object-fit:cover;object-position:center 20%;border-radius:50%;margin:4px 0 14px}
 .rnote{margin:6px 0 0;font-size:14.5px;color:var(--wine);font-weight:500}
