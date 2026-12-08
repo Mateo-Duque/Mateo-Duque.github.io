@@ -181,10 +181,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 .busts img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
 .busts figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.4}
 .busts figcaption b{color:var(--ink);font-weight:600}
-li.unitpic{display:block;list-style:none;padding:18px 0 6px}
-li.unitpic .pic{margin:0}
-li.unitpic .pic img{height:auto;aspect-ratio:1200/440;object-fit:cover}
 @media(max-width:600px){.busts{gap:10px}.busts figcaption{font-size:12px}}
-li.unitpic[hidden]{display:none}
 .pic.mid img{max-width:600px}
 .figh{margin:48px 0 16px;font-size:26px}
+.endpic{margin:0 0 40px}

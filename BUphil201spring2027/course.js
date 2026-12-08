@@ -48,12 +48,10 @@ const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate()
 const next=sessions.find(r=>P(r[1])>=today);
 // schedule list
 const sched=document.getElementById("sched");
-let lyc=false;
 if(sched)sched.innerHTML=S.map(r=>{
  if(r[0]==="n")return `<li class="cal"><div>${r[1].split("|").map(x=>`<p>[${esc(x)}]</p>`).join("")}</div></li>`;
  const d=P(r[1]),isNext=next&&r===next;
- let pre="";if(r[2]==="ari"&&!lyc){lyc=true;pre=`<li class="unitpic k-ari"><figure class="pic wide"><img src="lyceum-palaestra.jpg" width="1200" height="509" loading="lazy" alt="Digital reconstruction of a colonnaded courtyard with hills behind it"><figcaption>Tentative reconstruction of the palaestra of Aristotle’s Lyceum (Lykeion) by Dimitris Koukoulas, 2013, Athens.</figcaption></figure></li>`}
- return pre+`<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${(r[5]||L[r[0]])?`<div class="mats">${L[r[0]]?L[r[0]].map(x=>`<a class="pdf" href="https://drive.google.com/file/d/${x[1]}/view" target="_blank" rel="noopener">${esc(x[0])} (PDF)</a>`).join(" · "):""}${r[5]&&L[r[0]]?" · ":""}${r[5]?esc(r[5]):""}</div>`:""}</div></li>`;
+ return `<li class="row k-${r[2]}${isNext?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]?esc(r[3])+" · ":""}${ital(r[4])}${isNext?'<span class="badge">Next class</span>':""}</div>${(r[5]||L[r[0]])?`<div class="mats">${L[r[0]]?L[r[0]].map(x=>`<a class="pdf" href="https://drive.google.com/file/d/${x[1]}/view" target="_blank" rel="noopener">${esc(x[0])} (PDF)</a>`).join(" · "):""}${r[5]&&L[r[0]]?" · ":""}${r[5]?esc(r[5]):""}</div>`:""}</div></li>`;
 }).join("");
 // next box
 const nb=document.getElementById("nextbox");
@@ -78,7 +76,7 @@ if(strip)strip.addEventListener("click",e=>{const b=e.target.closest("[data-go]"
 const chips=[...document.querySelectorAll(".chip")];
 function setFilter(f){chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));if(!sched)return;
  sched.classList.toggle("f",f!=="all");
- sched.querySelectorAll("li.row,li.unitpic").forEach(li=>li.hidden=f!=="all"&&!li.classList.contains("k-"+f));
+ sched.querySelectorAll("li.row").forEach(li=>li.hidden=f!=="all"&&!li.classList.contains("k-"+f));
  try{localStorage.setItem("phil201f",f)}catch(e){}}
 chips.forEach(c=>c.addEventListener("click",()=>setFilter(c.dataset.f)));
 try{const f=localStorage.getItem("phil201f");if(f&&chips.some(c=>c.dataset.f===f))setFilter(f)}catch(e){}
