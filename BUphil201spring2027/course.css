@@ -187,3 +187,4 @@ li.unitpic .pic img{height:auto;aspect-ratio:1200/440;object-fit:cover}
 @media(max-width:600px){.busts{gap:10px}.busts figcaption{font-size:12px}}
 li.unitpic[hidden]{display:none}
 .pic.mid img{max-width:600px}
+.figh{margin:48px 0 16px;font-size:26px}
