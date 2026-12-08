@@ -168,3 +168,22 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 .art figcaption{text-align:center}
 .below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:44px}
 @media(max-width:860px){.below{grid-template-columns:minmax(0,1fr)}}
+
+/* images from the 2025/2026 sites */
+.bu-logo{display:inline-block;background:#fff;padding:8px 12px;border-radius:6px;margin-bottom:14px}
+.bu-logo img{display:block;width:200px;height:auto}
+.pic{margin:22px 0}
+.pic img{display:block;width:100%;max-width:420px;height:auto;border-radius:6px}
+.pic.wide img{max-width:none}
+.pic figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
+.busts{max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 26px}
+.busts figure{margin:0}
+.busts img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.busts figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.4}
+.busts figcaption b{color:var(--ink);font-weight:600}
+li.unitpic{display:block;list-style:none;padding:18px 0 6px}
+li.unitpic .pic{margin:0}
+li.unitpic .pic img{height:auto;aspect-ratio:1200/440;object-fit:cover}
+@media(max-width:600px){.busts{gap:10px}.busts figcaption{font-size:12px}}
+li.unitpic[hidden]{display:none}
+.pic.mid img{max-width:600px}
