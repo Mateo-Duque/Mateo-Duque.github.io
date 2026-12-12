@@ -250,3 +250,4 @@ dl.kv dd.gr{display:flex;align-items:center;gap:12px}
 
 .vnote summary{cursor:pointer;font-weight:600}.vnote p{margin:10px 0;color:var(--ink);font-weight:400}.vnote iframe{display:block;width:100%;max-width:560px;margin-top:10px}
 .rq figure.plate{margin:26px auto;text-align:center}.rq figure.plate img{width:100%;height:auto;border-radius:4px}
+li.cal p.paperdue{background:#ffd43b;color:#1b1c1f;border:2px solid #e8590c;border-left-width:10px;font-weight:700;font-size:19px}li.cal p.paperdue.final{background:#c92a2a;color:#fff;border-color:#7d1414;font-size:21px}
