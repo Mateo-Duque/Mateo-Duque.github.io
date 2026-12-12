@@ -97,7 +97,7 @@ dl.kv div:first-child{border-top:0}
 dl.kv dt{color:var(--soft);font-size:14.5px}dl.kv dd{margin:0}
 ol.obj{margin:0;padding-left:22px}ol.obj li{margin:6px 0}
 .prose{max-width:68ch}
-.rq p{margin:0 0 14px}
+.prose p,.rq p{margin:0 0 14px}
 ul.books{list-style:none;margin:0;padding:0}
 .books li{padding:12px 0;border-top:1px solid var(--rule)}
 .books li:first-child{border-top:0}
@@ -225,7 +225,7 @@ dl.kv dd.gr{display:flex;align-items:center;gap:12px}
 .books li.hascover > div{display:flex;flex-direction:column}
 .cover{width:72px;height:auto;border-radius:2px;box-shadow:0 4px 12px -4px rgba(0,0,0,.45)}
 .cover.set{box-shadow:none;border-radius:0}
-.rq p,.prose li{max-width:72ch}
+.rq p,.rq li{max-width:72ch}
 .rq h3{font-size:24px;margin:30px 0 8px}
 .rq .card h3{margin:0 0 10px;font-size:21px}
 .rq li{margin:0 0 6px}
