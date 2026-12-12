@@ -37,7 +37,7 @@ const S=[
  ["n","Thu May 06 Reading day|Fri May 07 Final examinations|Sat May 08 - Sun May 09 Reading days|Mon May 10 - Thu May 13 Final examinations","2027-05-10"]
 ];
 // Reading PDFs in Mateo's Google Drive (anyone with the link can view)
-const NOTE={};
+const NOTE={17:'<a href="../PHIL201Friendship/">Friendship project page: guidelines and readings</a>'};
 const L={2:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],3:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],4:[["Gorgias","1VTPQrsZ50qcrg4ATp07vBmVcnv0xlMg5"]],5:[["Pythagoras and the Pythagoreans","1HAkV9ue1JlH3nB_YeLwYYugO09MaW7Uz"]],6:[["Meno","1REaGog1hDVk1etlvGQz4MQsfd-_zkjTn"]],7:[["Meno","1REaGog1hDVk1etlvGQz4MQsfd-_zkjTn"]],9:[["Heraclitus","1CPI8ZlLf1fTg1ApyoDJeLlRJSKoYqUOa"]],10:[["Parmenides","1_yQXrtSjYRDDKUlqZwG5AlyKGI3hQTvF"],["Zeno","1nyVcDriKppilgPSfq57BIDdw-KP0OTwH"],["Melissus","18k3oMWslMqRDn5l3GkEqFRmbftgKeWhI"]],11:[["Symposium","1UXGrPOQiRHxr0UMFl1mQtLWNT-pF5XZT"]],12:[["Symposium","1UXGrPOQiRHxr0UMFl1mQtLWNT-pF5XZT"]],14:[["Phaedrus","1dHBiSCIUnBObPyikKD4T0Sj-ByDELAgb"]],15:[["Phaedrus","1dHBiSCIUnBObPyikKD4T0Sj-ByDELAgb"]],17:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],18:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],19:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],20:[["Rhetoric","1SlMdq4o4UBlg2bq1ANMn6QeoItv4e3bL"]],21:[["Poetics","1YNLMUasIp1f9AES7sngSFvgj77f4HqIc"]],23:[["Physics","1ydNUFn5_9APdHMT6vRt6LTONjGvLcOwi"],["De Anima","16CiMEXfe-HrEC7dFc7hO5KpRJlkmK00C"]],24:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],25:[["Eudemian Ethics","1S0EK3wJYH3AqmUfXtEGfur7ARjdh24lW"]],26:[["Politics","12W4fFqaH6HW3vYGCu6_551eoJmOYwWDk"]],27:[["Politics","12W4fFqaH6HW3vYGCu6_551eoJmOYwWDk"]]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -91,7 +91,7 @@ const G=[
  ["Friendship project",10,"Friendship project","Begins with Aristotle’s Eudemian Ethics 7 on March 24. Keep a daily friendship journal for one week, discuss it with a small group outside class, present your group’s findings to your section, then write a 1,000-word essay on what you learned."]
 ];
 const ge=document.getElementById("grades");if(ge)ge.innerHTML=G.map(g=>`<li class="g"><span>${esc(g[0])}</span><span class="bar" aria-hidden="true"><i style="width:${g[1]/30*100}%"></i></span><span class="p">${g[1]}%</span></li>`).join("");
-const re=document.getElementById("reqs");if(re)re.innerHTML=G.map(g=>`<div class="card"><h3>${esc(g[2])} <span style="font:500 15px Inter,sans-serif;color:var(--soft)">${g[1]}%</span></h3><p>${esc(g[3])}</p></div>`).join("");
+const re=document.getElementById("reqs");if(re)re.innerHTML=G.map(g=>`<div class="card"><h3>${esc(g[2])} <span style="font:500 15px Inter,sans-serif;color:var(--soft)">${g[1]}%</span></h3><p>${esc(g[3])}</p>${g[2]==="Friendship project"?'<p><a href="../PHIL201Friendship/guidelines.html">Friendship project guidelines</a> · <a href="../PHIL201Friendship/readings.html">Readings</a></p>':""}</div>`).join("");
 // jump to a class from the home page strip or a shared link
 if(sched&&/^#s\d+$/.test(location.hash)){setFilter("all");const el=document.querySelector(location.hash);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"})}}
 // label table cells for the stacked phone layout
