@@ -83,14 +83,43 @@ chips.forEach(c=>c.addEventListener("click",()=>setFilter(c.dataset.f)));
 try{const f=localStorage.getItem("phil201f");if(f&&chips.some(c=>c.dataset.f===f))setFilter(f)}catch(e){}
 // grading
 const G=[
- ["Two papers, one on Plato and one on Aristotle",30,"Papers","About 1,500 words each (roughly five double-spaced pages), 15% each, built in steps: a topic paragraph, two outside philosophical references, a thesis and outline, then the paper."],
+ ["Two papers, one on Plato and one on Aristotle",30,"Papers","About 1,500 words each (roughly five double-spaced pages), 15% each, built in steps: a topic paragraph, two outside philosophical references, a thesis and outline, then the paper.",["Plato","Aristotle"]],
  ["Agora posts on Brightspace",20,"Agora posts","At least ten posts of 350 words or more on the assigned reading, written before 9am on the day of class. Your top ten count, at most three a week, with at least five before the midterm checkpoint and five after."],
  ["In-class reading assessments",15,"Reading assessments","Short in-class quizzes, about one a week. An outstanding answer can earn a bonus point that offsets an earlier zero."],
  ["Discussion section participation",15,"Discussion sections","Attendance and participation in your weekly section, assessed by your TA, often through short writing prompts."],
  ["Perusall exercises",10,"Perusall","Three social-annotation exercises, each with about 8 to 10 substantive comments spread across the reading."],
  ["Friendship project",10,"Friendship project","Begins with Aristotle’s Eudemian Ethics 7 on March 24. Keep a daily friendship journal for one week, present “Friendship to Me” (3–4 minutes) in your discussion section, compare findings as a class, then write an essay of at least 1,000 words on what you learned."]
 ];
-const ge=document.getElementById("grades");if(ge)ge.innerHTML=G.map(g=>`<li class="g"><span>${esc(g[0])}</span><span class="bar" aria-hidden="true"><i style="width:${g[1]/30*100}%"></i></span><span class="p">${g[1]}%</span></li>`).join("");
+const ge=document.getElementById("grades");if(ge)ge.innerHTML=G.map((g,i)=>`<li class="g" data-i="${i}"><i class="sw s${i}" aria-hidden="true"></i><span>${esc(g[0])}</span><span class="p">${g[1]}%</span></li>`).join("");
+// 3-D pie: a tilted ellipse with an extruded front wall, drawn in SVG
+const pie=document.getElementById("pie");
+if(pie){
+ const cx=260,cy=130,rx=225,ry=112,h=36,TAU=Math.PI*2,tot=G.reduce((a,g)=>a+g[1],0);
+ const X=a=>(cx+rx*Math.cos(a)).toFixed(1),Y=a=>(cy+ry*Math.sin(a)).toFixed(1),Yb=a=>(cy+ry*Math.sin(a)+h).toFixed(1);
+ let a0=-Math.PI/2,out="";
+ G.forEach((g,i)=>{
+  const a1=a0+g[1]/tot*TAU,m=(a0+a1)/2,s=Math.max(a0,0),e=Math.min(a1,Math.PI);
+  const wall=s<e?`<path class="wall sl${i}" d="M${X(s)} ${Y(s)}V${Yb(s)}A${rx} ${ry} 0 0 1 ${X(e)} ${Yb(e)}V${Y(e)}A${rx} ${ry} 0 0 0 ${X(s)} ${Y(s)}Z"/>`:"";
+  const top=`<path class="top sl${i}" d="M${cx} ${cy}L${X(a0)} ${Y(a0)}A${rx} ${ry} 0 ${a1-a0>Math.PI?1:0} 1 ${X(a1)} ${Y(a1)}Z"/>`;
+  const tx=(cx+.6*rx*Math.cos(m)).toFixed(1),ty=(cy+.6*ry*Math.sin(m)+8).toFixed(1);
+  let exL="",exT="",lx=tx,ly=ty,cls="";
+  if(g[4]){
+   const P=(r,a)=>[(cx+r*rx*Math.cos(a)).toFixed(1),(cy+r*ry*Math.sin(a)).toFixed(1)];
+   const[x1,y1]=P(0,m),[x2,y2]=P(1,m),c=P(.36,m);
+   lx=c[0];ly=(+c[1]+8).toFixed(1);cls=` class="hl" style="stroke:var(--c${i})"`;
+   exL=`<line class="div" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="divhi" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" transform="translate(1.5 1.5)"/>`;
+   const q=(a,t)=>{const p=P(.8,a);return `<text class="sub" x="${p[0]}" y="${(+p[1]+4).toFixed(1)}">${t} ${g[1]/2}%</text>`};
+   exT=q((a0+m)/2,g[4][0])+q((m+a1)/2,g[4][1]);
+  }
+  out+=`<g class="slice" data-i="${i}"><title>${esc(g[2])}: ${g[1]}%${g[4]?" ("+g[4].map(n=>n+" "+g[1]/2+"%").join(", ")+")":""}</title>${wall}${top}${exL}<text${cls} x="${lx}" y="${ly}">${g[1]}%</text>${exT}</g>`;
+  a0=a1;
+ });
+ pie.innerHTML=`<svg viewBox="0 0 520 ${cy+ry+h+22}" role="img" aria-label="3-D pie chart of grade weights: ${esc(G.map(g=>g[2]+" "+g[1]+"%").join(", "))}"><ellipse cx="${cx}" cy="${cy+h+12}" rx="${rx*1.03}" ry="${ry*1.05}" fill="#000" opacity=".08"/>${out}</svg>`;
+ const hot=i=>document.querySelectorAll("#pie [data-i],#grades [data-i]").forEach(el=>el.classList.toggle("hot",el.dataset.i===i));
+ const box=pie.parentElement;
+ box.addEventListener("mouseover",e=>{const t=e.target.closest("[data-i]");hot(t?t.dataset.i:null)});
+ box.addEventListener("mouseleave",()=>hot(null));
+}
 const re=document.getElementById("reqs");if(re)re.innerHTML=G.map(g=>`<div class="card"><h3>${esc(g[2])} <span style="font:500 15px Inter,sans-serif;color:var(--soft)">${g[1]}%</span></h3><p>${esc(g[3])}</p>${g[2]==="Friendship project"?'<p><a href="../PHIL201Friendship/guidelines.html">Friendship project guidelines</a> · <a href="../PHIL201Friendship/readings.html">Readings</a></p>':""}</div>`).join("");
 // jump to a class from the home page strip or a shared link
 if(sched&&/^#s\d+$/.test(location.hash)){setFilter("all");const el=document.querySelector(location.hash);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"})}}
