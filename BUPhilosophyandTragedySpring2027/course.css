@@ -116,3 +116,4 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 .res li.hc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:start}
 
 .rh{font-size:22px;margin:40px 0 14px}.res li.hc>div>details.eps{margin-top:8px}
+.wild{margin-left:8px}
