@@ -240,3 +240,9 @@ dl.kv dd.gr{display:flex;align-items:center;gap:12px}
 .plogo{max-width:240px;background:#fff;padding:8px;margin:6px 0}
 .cave{margin-top:28px}
 @media(max-width:760px){.withfig{grid-template-columns:minmax(0,1fr)}.withfig figure{max-width:320px}}
+.scale{border-radius:12px;overflow:hidden}
+.scale thead th{background:var(--panel)}
+.scale tbody tr{--band:var(--c3);background:color-mix(in srgb,var(--band) 24%,transparent)}
+.scale tbody th{border-left:6px solid var(--band);font-size:15px;font-weight:600;color:inherit}
+.scale tbody tr:nth-child(even){background:color-mix(in srgb,var(--band) 15%,transparent)}
+.scale tbody tr.gb{--band:var(--c1)}.scale tbody tr.gc{--band:var(--c2)}.scale tbody tr.gd{--band:var(--c4)}.scale tbody tr.gf{--band:var(--c0)}
