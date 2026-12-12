@@ -247,3 +247,5 @@ dl.kv dd.gr{display:flex;align-items:center;gap:12px}
 .scale tbody tr:nth-child(even){background:color-mix(in srgb,var(--band) 15%,transparent)}
 .scale tbody tr.gb{--band:var(--c1)}.scale tbody tr.gc{--band:var(--c2)}.scale tbody tr.gd{--band:var(--c4)}.scale tbody tr.gf{--band:var(--c0)}
 .rq figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
+
+.vnote summary{cursor:pointer;font-weight:600}.vnote p{margin:10px 0;color:var(--ink);font-weight:400}.vnote iframe{display:block;width:100%;max-width:560px;margin-top:10px}
