@@ -246,3 +246,4 @@ dl.kv dd.gr{display:flex;align-items:center;gap:12px}
 .scale tbody th{border-left:6px solid var(--band);font-size:15px;font-weight:600;color:inherit}
 .scale tbody tr:nth-child(even){background:color-mix(in srgb,var(--band) 15%,transparent)}
 .scale tbody tr.gb{--band:var(--c1)}.scale tbody tr.gc{--band:var(--c2)}.scale tbody tr.gd{--band:var(--c4)}.scale tbody tr.gf{--band:var(--c0)}
+.rq figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
