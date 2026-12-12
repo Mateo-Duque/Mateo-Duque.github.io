@@ -15,7 +15,7 @@ if(sched)sched.innerHTML=S.map(r=>{
  const d=P(r[1]);
  const mats=r[4].map(x=>`<a href="https://drive.google.com/file/d/${x[1]}/view" target="_blank" rel="noopener">${x[0]} (PDF)</a>`);
  if(r[0]===2)mats.push(`<a href="${POD}">Listen: Ancient Greece Declassified podcast</a>`);
- return `<li class="row k-${r[2]}${r===next?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]}${AGON.includes(r[0])?'<span class="tag">Agon</span>':""}${CHO.includes(r[0])?'<span class="tag">Chorus</span>':""}${SYM.includes(r[0])?'<span class="tag">Symposium</span>':""}</div><div class="mats">${mats.join(" · ")}</div></div></li>`}).join("");
+ return `<li class="row k-${r[2]}${r===next?" next-up":""}" id="s${r[0]}"><span class="n">${r[0]}.</span><span class="d">${fmt(d,{month:"short",day:"numeric"})}<small>${fmt(d,{weekday:"long"})}</small></span><div><div class="rd${r[2]==="buf"?" buffer":""}"><span class="who ${r[2]}">${WHO[r[2]]}</span>${r[3]}${CHO.includes(r[0])?'<span class="tag">Chorus</span>':""}${SYM.includes(r[0])?'<span class="tag">Symposium</span>':""}${AGON.includes(r[0])?'<span class="tag">Agon</span>':""}</div><div class="mats">${mats.join(" · ")}</div></div></li>`}).join("");
 const nb=document.getElementById("nextbox");
 if(nb)nb.innerHTML=next?`<b>${today<P("2027-01-20")?"First class":"Next class"}: ${fmt(P(next[1]),{weekday:"long",month:"long",day:"numeric"})}.</b> ${next[3]}. <a href="readings.html#s${next[0]}">See the reading</a>`:"<b>Classes have ended.</b> Good luck with your final work.";
 const strip=document.getElementById("strip");
