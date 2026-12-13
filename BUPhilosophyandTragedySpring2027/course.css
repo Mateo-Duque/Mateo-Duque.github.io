@@ -117,3 +117,4 @@ footer{padding:32px 0 56px;border-top:1px solid var(--rule);color:var(--soft);fo
 
 .rh{font-size:22px;margin:40px 0 14px}.res li.hc>div>details.eps{margin-top:8px}
 .wild{margin-left:8px}
+.recs{margin:0 0 28px;padding:12px 18px;background:var(--panel);border-radius:12px}.recs summary{font-size:16px;min-height:32px}.recs ul{border-left-color:var(--rule);overflow-wrap:anywhere}.recs li{padding:12px 0}
