@@ -259,3 +259,7 @@ li.cal p.paperdue{background:#ffd43b;color:#1b1c1f;border:2px solid #e8590c;bord
 ul.om li.hascover{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;list-style:none;margin-left:-20px;padding:10px 0}
 ul.om li.hascover.two{grid-template-columns:160px minmax(0,1fr)}
 .pair{display:flex;gap:16px;align-items:flex-start}
+.mats.audio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.mats.audio .alabel{flex:1 0 100%;font-weight:600}
+.mats.audio .alabel small{font-weight:400;opacity:.75}
+.mats.audio audio{flex:1 1 280px;max-width:420px;height:40px}
