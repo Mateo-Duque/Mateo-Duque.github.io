@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="course.css?v=31">
+<style>
+#fig{display:block;width:100%;max-width:520px;margin:8px 0;background:#fff;border:1px solid #ddd;border-radius:8px}
+#fig text{font:20px Inter,sans-serif;text-anchor:middle}
+#cap{min-height:3.2em;max-width:520px;font-size:1.15rem}
+</style>
 </head>
 <body>
 <div class="draft">Draft</div>
@@ -21,41 +26,126 @@
 <main class="wrap">
 <div class="phead"><h1>Meno: the geometry lesson</h1><div class="bar"></div></div>
 <section style="border-top:0;padding-top:24px">
-  <p class="lead">Listen to the recording of <i>Meno</i> 70a–86c. From 82b to 85b, the diagrams appear below in step with the audio.</p>
-  <audio id="a" controls preload="metadata" src="audio/meno-1.mp3" style="width:100%;max-width:720px"></audio>
+  <p class="lead">Listen to <i>Meno</i> 70a–86c. From 82a to 85b, the figure below is drawn in step with the audio, as if Socrates were drawing in the sand.</p>
+  <audio id="a" controls preload="metadata" src="audio/meno-1.mp3" style="width:100%;max-width:520px"></audio>
   <p><button type="button" class="chip" id="jump">Start at the geometry lesson</button></p>
-  <p id="msg" aria-live="polite">The diagrams appear at 28:34.</p>
-  <div id="box" hidden style="max-width:720px;aspect-ratio:16/9"><div id="yt"></div></div>
-  <p><small>Diagrams and animations by John Brungardt, from <a href="https://www.youtube.com/watch?v=yqDoLdmcyZo" target="_blank" rel="noopener">Plato’s Meno: The Geometry Lesson</a>, produced by Erikk Geannikis and John Brungardt for The Catholic University of America (2013). The video plays here without its sound.</small></p>
+  <svg id="fig" viewBox="0 0 450 475" role="img" aria-label="Socrates’ geometry figure"></svg>
+  <p id="cap"></p>
   <p><a href="readings.html">Back to Readings</a></p>
 </section>
 </main>
 <footer><div class="wrap">PHIL 201 · Plato and Aristotle · Spring 2027 · <a href="https://mateoduque.com/">Mateo Duque</a>, Department of Philosophy, Binghamton University</div></footer>
 <script>
 (function(){
-// [seconds in meno-1.mp3, seconds in the video]
-var M=[[1714,55],[1721,61],[1727,68],[1733.5,75],[1737,82],[1746,90],[1752,98],[1761,109],[1768,118],[1775.5,132],[1778,137],[1786,145],[1789.5,150],[1794,155],[1806,171],[1813,178],[1818,182],[1824,190],[1839,208],[1846,215],[1852,224],[1857,229],[1861,236],[1869,247],[1875,253],[1884,261],[1886,262],[1896,271],[1902,277],[1911,286],[1916.5,291],[1923,299],[1930,307],[1934,311],[1941,320],[1950,330],[1956,336],[1962,345],[1970,355],[1973,359],[1980,367],[1986,373],[1990,379],[1996,387],[2004,396],[2008,401],[2018,412],[2025,420],[2030,428],[2035,433],[2042,440],[2050,448],[2054,457],[2072,460],[2083,475],[2089,482],[2109,497],[2115,500],[2120,505],[2125,509],[2130,515],[2134,521],[2140,529],[2145,533],[2157,542],[2166,550],[2170,555],[2176,568],[2182,576],[2184,577],[2188,582],[2194,589],[2201,595],[2209,607],[2212,609],[2219,615],[2221.6,618],[2228,623],[2233.5,628],[2240.5,636],[2243,638]];
-var a=document.getElementById('a'),box=document.getElementById('box'),msg=document.getElementById('msg'),p,ready=false;
-function target(t){for(var i=1;i<M.length;i++){if(t<M[i][0]){var x=M[i-1],y=M[i];return x[1]+(t-x[0])*(y[1]-x[1])/(y[0]-x[0]);}}return M[M.length-1][1];}
-function sync(){
-  var t=a.currentTime,on=t>=M[0][0]&&t<M[M.length-1][0];
-  box.hidden=!on;
-  msg.textContent=on?'':(t<M[0][0]?'The diagrams appear at 28:34.':'The geometry lesson is over.');
-  if(!ready)return;
-  if(!on){p.pauseVideo();return;}
-  var want=target(t),gap=p.getCurrentTime()-want,playing=p.getPlayerState()===1;
-  if(gap<-1.2||gap>4||a.paused&&Math.abs(gap)>0.5){p.seekTo(want,true);gap=0;}
-  if(a.paused||gap>1.5){if(playing)p.pauseVideo();}
-  else if(!playing)p.playVideo();
-}
-window.onYouTubeIframeAPIReady=function(){
-  p=new YT.Player('yt',{videoId:'yqDoLdmcyZo',width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
-    playerVars:{start:55,controls:0,disablekb:1,rel:0,playsinline:1,mute:1},
-    events:{onReady:function(){ready=true;p.mute();sync();},onApiChange:function(){p.unloadModule("captions");},onStateChange:function(e){if(e.data===1)p.unloadModule("captions");}}});
-};
-document.getElementById('jump').onclick=function(){a.currentTime=M[0][0];a.play();};
-['play','pause','seeked','timeupdate'].forEach(function(e){a.addEventListener(e,sync);});
-var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.body.appendChild(s);
+var a=document.getElementById('a'),svg=document.getElementById('fig'),cap=document.getElementById('cap'),NS='http://www.w3.org/2000/svg';
+var U=90,START=1708,WIPE=2105,END=1e9,items=[];
+function X(x){return 60+x*U}function Y(y){return 390-y*U}
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function mix(c,d,k){return 'rgb('+c.map(function(v,i){return Math.round(v+(d[i]-v)*k)})+')'}
+var RED=[196,30,30],BLACK=[28,28,30],GREY=[140,140,140];
+function el(tag,at,layer){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);layers[layer].appendChild(e);return e}
+var layers={};['fill','mind','line','hi','text'].forEach(function(n){layers[n]=svg.appendChild(document.createElementNS(NS,'g'))});
+function add(e,f){items.push(function(t){var o=f(t);e.style.display=o>0?'':'none';e.style.opacity=o})}
+/* fade in at on, fade out ending after off */
+function win(t,on,off){return Math.min(clamp((t-on)/.6),clamp((off+.8-t)/.8))}
+/* a stroke Socrates draws: red while new, then fades to black; stays until wiped */
+function stroke(x1,y1,x2,y2,on,dur,off){off=off||WIPE;var e=el('line',{x1:X(x1),y1:Y(y1),'stroke-linecap':'round'},'line');
+ items.push(function(t){var p=clamp((t-on)/dur),o=t<on?0:clamp((off+1-t));e.style.display=o>0?'':'none';e.style.opacity=o;
+ e.setAttribute('x2',X(x1+(x2-x1)*p));e.setAttribute('y2',Y(y1+(y2-y1)*p));var k=clamp((t-on-dur-3)/2);
+ e.setAttribute('stroke',mix(RED,BLACK,k));e.setAttribute('stroke-width',5-2*k)})}
+/* lines the boy imagines */
+function mind(x1,y1,x2,y2,on,dur,off){var e=el('line',{x1:X(x1),y1:Y(y1),stroke:mix(GREY,GREY,0),'stroke-width':2,'stroke-dasharray':'7 6'},'mind');
+ items.push(function(t){var p=clamp((t-on)/dur),o=t<on?0:clamp(off+1-t);e.style.display=o>0?'':'none';e.style.opacity=o;
+ e.setAttribute('x2',X(x1+(x2-x1)*p));e.setAttribute('y2',Y(y1+(y2-y1)*p))})}
+/* red emphasis on a line already there; fades back to the black underneath */
+function hi(x1,y1,x2,y2,on,hold){var e=el('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:mix(RED,RED,0),'stroke-width':6,'stroke-linecap':'round'},'hi');
+ add(e,function(t){return t<on?0:Math.min(clamp((t-on)/.4),clamp((on+hold+2-t)/2))})}
+function fill(pts,color,on,off){var e=el('polygon',{points:pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' '),fill:color},'fill');add(e,function(t){return win(t,on,off)})}
+function rect(x,y,w,h){return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]}
+function num(x,y,s,on,off,color){var e=el('text',{x:X(x),y:Y(y)+7,fill:color||'#1c1c1e'},'text');e.textContent=s;add(e,function(t){return win(t,on,off)})}
+/* handwriting: letters appear one by one */
+function write(px,py,s,on,dur){var e=el('text',{x:px,y:py,fill:'#1c1c1e',style:'text-anchor:start'},'text');
+ items.push(function(t){e.style.display=t>=on&&t<WIPE+1?'':'none';e.style.opacity=clamp(WIPE+1-t);e.textContent=s.slice(0,Math.ceil(s.length*clamp((t-on)/dur)))})}
+
+/* 28:28 narrator; then the first square, traced from the lower left corner */
+stroke(0,0,2,0,1710,1);stroke(2,0,2,2,1711,1);stroke(2,2,0,2,1712,1);stroke(0,2,0,0,1713,1);
+[[0,0,2,0],[2,0,2,2],[2,2,0,2],[0,2,0,0]].forEach(function(s){hi(s[0],s[1],s[2],s[3],1722,2.5)});
+/* 28:50 lines through the middle */
+stroke(1,0,1,2,1730,1.3);stroke(0,1,2,1,1731.5,1.3);
+/* 28:59 writing the lengths */
+write(X(1)-28,Y(0)+30,'2 feet',1739,1.8);write(X(0)-22,Y(1)+7,'2',1741,.4);
+hi(0,0,0,2,1739,3);hi(0,0,2,0,1739,3);
+/* one foot by two, counted, then two by two */
+fill(rect(0,0,2,1),'#f1d58a',1746,1753);
+num(.5,.5,'1',1750,1753);num(1.5,.5,'2',1751,1753);
+fill(rect(0,0,2,2),'#cfe2f3',1753.8,1769);
+num(.5,1.5,'1',1766,1769);num(1.5,1.5,'2',1766.7,1769);num(.5,.5,'3',1767.4,1769);num(1.5,.5,'4',1768.1,1769);
+/* 29:44 the south side */
+hi(0,0,2,0,1784,2);
+/* the doubled line, then 30:50 the larger square */
+stroke(2,0,4,0,1839,2);
+stroke(4,0,4,2,1850,1);stroke(4,2,4,4,1851,1);stroke(4,4,2,4,1852,1);stroke(2,4,0,4,1853,1);stroke(0,4,0,2,1854,1);
+stroke(2,2,4,2,1855,1);stroke(2,2,2,4,1856,1);
+write(X(2)-28,Y(0)+60,'4 feet',1856.5,1.5);write(X(0)-44,Y(2)+7,'4',1857.5,.4);
+[[0,0],[2,0],[0,2],[2,2]].forEach(function(q,i){fill(rect(q[0],q[1],2,2),i%2?'#d8e7f4':'#b8d3ea',[1861.5,1863.5,1865.5,1867.5][i],1870.5)});
+/* 31:12 the boy divides the other three squares in his mind, then counts to 16 */
+mind(3,0,3,2,1872,.8,1906);mind(2,1,4,1,1872.6,.8,1906);mind(1,2,1,4,1873.2,.8,1906);mind(0,3,2,3,1873.8,.8,1906);mind(3,2,3,4,1874.4,.8,1906);mind(2,3,4,3,1875,.8,1906);
+for(var n=0;n<16;n++)num(n%4+.5,3.5-Math.floor(n/4),String(n+1),1877+n*1.6,1906,'#555');
+/* 31:44 onward: each line under discussion turns red, then fades */
+hi(0,0,4,0,1905,3);
+hi(0,0,2,0,1912.5,3);
+[[0,0,2,0],[2,0,2,2],[2,2,0,2],[0,2,0,0]].forEach(function(s){hi(s[0],s[1],s[2],s[3],1918,1.2)});
+[[0,0,4,0],[4,0,4,4],[4,4,0,4],[0,4,0,0]].forEach(function(s){hi(s[0],s[1],s[2],s[3],1921.5,1.2)});
+hi(0,0,2,0,1926,1);hi(0,0,4,0,1929,1);
+hi(0,0,2,0,1936,1.5);hi(0,0,4,0,1939,1.5);
+hi(0,0,2,0,1944.5,1);hi(0,0,4,0,1946.5,1);
+/* 32:40 three feet */
+hi(0,0,3,0,1960,4);
+/* the three-foot square, traced over what is already there */
+stroke(3,0,3,3,1970,1.2);stroke(3,3,0,3,1971.5,1.5);
+hi(0,0,0,3,1974,2);hi(0,0,3,0,1974,2);
+fill(rect(0,0,3,3),'#f1d58a',1975,2008);
+mind(1,0,1,3,1977,.6,2008);mind(2,0,2,3,1977.3,.6,2008);mind(0,1,3,1,1977.6,.6,2008);mind(0,2,3,2,1977.9,.6,2008);
+for(var m=0;m<9;m++)num(m%3+.5,.5+Math.floor(m/3),String(m+1),1980+m*.6,2008);
+fill(rect(2,2,1,1),'#eaa79c',1988,2008);
+/* 35:05 the narrator says the figure is wiped away; a new one is drawn */
+var W2=1e9;function s2(x1,y1,x2,y2,on,d){stroke(x1,y1,x2,y2,on,d,W2)}
+s2(0,0,2,0,2107,.6);s2(2,0,2,2,2107.6,.6);s2(2,2,0,2,2108.2,.6);s2(0,2,0,0,2108.8,.6);
+s2(2,0,4,0,2115,1);s2(4,0,4,2,2116,1);s2(4,2,2,2,2117,1);
+s2(0,2,0,4,2120,1);s2(0,4,2,4,2121,1);s2(2,4,2,2,2122,1);
+s2(2,4,4,4,2125,1);s2(4,4,4,2,2126,1);
+[[0,0],[2,0],[0,2],[2,2]].forEach(function(q,i){fill(rect(q[0],q[1],2,2),i%2?'#d8e7f4':'#b8d3ea',2134+i*.8,2143)});
+s2(0,2,2,0,2145,1.5);s2(2,0,4,2,2150,1.2);s2(4,2,2,4,2153,1.2);s2(2,4,0,2,2155,1.2);
+var tilt=[[2,0],[4,2],[2,4],[0,2]];
+fill(tilt,'#f1d58a',2162,2175);
+[[[2,0],[0,2],[2,2]],[[2,0],[4,2],[2,2]],[[4,2],[2,4],[2,2]],[[2,4],[0,2],[2,2]]].forEach(function(p,i){
+ var c=i%2?'#d8e7f4':'#b8d3ea';fill(p,c,2176+i*.5,2181.5);fill(p,c,2186,2188)});
+[[1.45,1.45],[2.55,1.45],[2.55,2.55],[1.45,2.55]].forEach(function(p,i){num(p[0],p[1],String(i+1),2176+i*.5,2181.5);num(p[0],p[1],String(i+1),2186,2188)});
+fill([[2,0],[0,2],[2,2]],'#eaa79c',2182,2185.5);fill([[2,0],[0,0],[0,2]],'#f1d58a',2182,2185.5);
+fill(tilt,'#f1d58a',2188,END);
+hi(0,2,2,0,2194,4);hi(0,2,2,0,2201,4);
+(function(){var e=el('text',{x:X(.55),y:Y(.4),fill:'#1c1c1e'},'text');
+ items.push(function(t){e.style.display=t>=2202?'':'none';e.textContent='diagonal'.slice(0,Math.ceil(8*clamp((t-2202)/1.5)))})})();
+[[0,2,2,0],[2,0,4,2],[4,2,2,4],[2,4,0,2]].forEach(function(s){hi(s[0],s[1],s[2],s[3],2209,4)});
+
+var C=[[START,'Meno calls a slave boy. Socrates draws in the sand.'],[1714,'Socrates draws a square.'],[1722,'Its four sides are equal.'],
+[1730,'Lines through the middle are equal too.'],[1739,'Suppose each side is two feet.'],[1746,'Were it two feet one way and one foot the other, the area would be two square feet.'],
+[1753.8,'Two feet both ways: twice two.'],[1766,'The area is four square feet.'],[1769,'Now find a square of double the area: eight square feet. How long is its side?'],
+[1789,'The boy: clearly, double the side.'],[1839,'Double the line: add another two feet.'],[1850,'Build a square on four such lines.'],
+[1861.5,'It contains four squares, each of four feet.'],[1872,'The boy divides them in his mind and counts.'],[1886,'The double line gives a square four times as big, not double.'],
+[1902,'Sixteen square feet.'],[1912,'The four-foot square comes from the line half as long.'],[1917,'Eight is double the small square and half the large one.'],
+[1924,'So its side is longer than two feet and shorter than four.'],[1950,'The boy: three feet.'],[1960,'Add half of the line: three feet.'],
+[1970,'A square on the three-foot line.'],[1980,'Three times three is nine.'],[1988,'But we wanted eight. This is one too many.'],
+[1996,'From what line, then? Count it or point to it.'],[2004,'The boy: I do not know.'],[2008,'Before, he thought he knew. Now he knows that he does not.'],
+[2105,'Socrates wipes the figure and starts again from the four-foot square.'],[2115,'Add an equal square,'],[2120,'and a third,'],[2125,'and fill the corner.'],
+[2134,'The whole is four times the first. We wanted double.'],[2145,'Draw a line from corner to corner in each square.'],[2157,'Each line cuts its square in two.'],
+[2162,'The four lines enclose a new square. How big is it?'],[2176,'It holds four halves.'],[2182,'The first square holds two of them.'],[2186,'Four is double two.'],
+[2188,'So the new square is eight square feet.'],[2194,'Its side runs corner to corner of the four-foot square.'],[2201,'This line is called the diagonal.'],[2209,'The double square is built on the diagonal.']];
+function draw(){var t=a.currentTime;items.forEach(function(f){f(t)});var s='The figure begins at 28:28.';C.forEach(function(c){if(t>=c[0])s=c[1]});if(cap.textContent!==s)cap.textContent=s}
+function loop(){draw();if(!a.paused)requestAnimationFrame(loop)}
+a.addEventListener('play',loop);['timeupdate','seeked','pause'].forEach(function(e){a.addEventListener(e,draw)});
+document.getElementById('jump').onclick=function(){a.currentTime=START;a.play()};
+draw();
 })();
 </script>
 </body>
