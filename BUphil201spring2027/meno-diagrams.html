@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meno diagrams · PHIL 201</title>
+<meta name="description" content="PHIL 201 Plato and Aristotle, Spring 2027, Binghamton University, taught by Mateo Duque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css?v=31">
+</head>
+<body>
+<div class="draft">Draft</div>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>Plato and Aristotle</b><span>PHIL 201 · Spring 2027 · Binghamton University</span></a>
+  <nav class="menu" aria-label="Course pages"><a href="index.html">Home</a><a href="readings.html">Readings</a><a href="basics.html">Course Basics</a><a href="requirements.html">Requirements</a><a href="resources.html">Resources</a></nav>
+</header>
+</div>
+<main class="wrap">
+<div class="phead"><h1>Meno: the geometry lesson</h1><div class="bar"></div></div>
+<section style="border-top:0;padding-top:24px">
+  <p class="lead">Listen to the recording of <i>Meno</i> 70a–86c. From 82b to 85b, the diagrams appear below in step with the audio.</p>
+  <audio id="a" controls preload="metadata" src="audio/meno-1.mp3" style="width:100%;max-width:720px"></audio>
+  <p><button type="button" class="chip" id="jump">Start at the geometry lesson</button></p>
+  <p id="msg" aria-live="polite">The diagrams appear at 28:34.</p>
+  <div id="box" hidden style="max-width:720px;aspect-ratio:16/9"><div id="yt"></div></div>
+  <p><small>Diagrams and animations by John Brungardt, from <a href="https://www.youtube.com/watch?v=yqDoLdmcyZo" target="_blank" rel="noopener">Plato’s Meno: The Geometry Lesson</a>, produced by Erikk Geannikis and John Brungardt for The Catholic University of America (2013). The video plays here without its sound. Its captions follow a different translation from the one you hear.</small></p>
+  <p><a href="readings.html">Back to Readings</a></p>
+</section>
+</main>
+<footer><div class="wrap">PHIL 201 · Plato and Aristotle · Spring 2027 · <a href="https://mateoduque.com/">Mateo Duque</a>, Department of Philosophy, Binghamton University</div></footer>
+<script>
+(function(){
+// [seconds in meno-1.mp3, seconds in the video]
+var M=[[1714,55],[1721,61],[1727,68],[1733.5,75],[1737,82],[1746,90],[1752,98],[1761,109],[1768,118],[1775.5,132],[1778,137],[1786,145],[1789.5,150],[1794,155],[1806,171],[1813,178],[1818,182],[1824,190],[1839,208],[1846,215],[1852,224],[1857,229],[1861,236],[1869,247],[1875,253],[1884,261],[1886,262],[1896,271],[1902,277],[1911,286],[1916.5,291],[1923,299],[1930,307],[1934,311],[1941,320],[1950,330],[1956,336],[1962,345],[1970,355],[1973,359],[1980,367],[1986,373],[1990,379],[1996,387],[2004,396],[2008,401],[2018,412],[2025,420],[2030,428],[2035,433],[2042,440],[2050,448],[2054,457],[2072,460],[2083,475],[2089,482],[2109,497],[2115,500],[2120,505],[2125,509],[2130,515],[2134,521],[2140,529],[2145,533],[2157,542],[2166,550],[2170,555],[2176,568],[2182,576],[2184,577],[2188,582],[2194,589],[2201,595],[2209,607],[2212,609],[2219,615],[2221.6,618],[2228,623],[2233.5,628],[2240.5,636],[2243,638]];
+var a=document.getElementById('a'),box=document.getElementById('box'),msg=document.getElementById('msg'),p,ready=false;
+function target(t){for(var i=1;i<M.length;i++){if(t<M[i][0]){var x=M[i-1],y=M[i];return x[1]+(t-x[0])*(y[1]-x[1])/(y[0]-x[0]);}}return M[M.length-1][1];}
+function sync(){
+  var t=a.currentTime,on=t>=M[0][0]&&t<M[M.length-1][0];
+  box.hidden=!on;
+  msg.textContent=on?'':(t<M[0][0]?'The diagrams appear at 28:34.':'The geometry lesson is over.');
+  if(!ready)return;
+  if(!on){p.pauseVideo();return;}
+  var want=target(t),gap=p.getCurrentTime()-want,playing=p.getPlayerState()===1;
+  if(gap<-1.2||gap>4||a.paused&&Math.abs(gap)>0.5){p.seekTo(want,true);gap=0;}
+  if(a.paused||gap>1.5){if(playing)p.pauseVideo();}
+  else if(!playing)p.playVideo();
+}
+window.onYouTubeIframeAPIReady=function(){
+  p=new YT.Player('yt',{videoId:'yqDoLdmcyZo',width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
+    playerVars:{start:55,controls:0,disablekb:1,rel:0,playsinline:1,mute:1,cc_load_policy:1},
+    events:{onReady:function(){ready=true;p.mute();sync();}}});
+};
+document.getElementById('jump').onclick=function(){a.currentTime=M[0][0];a.play();};
+['play','pause','seeked','timeupdate'].forEach(function(e){a.addEventListener(e,sync);});
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
